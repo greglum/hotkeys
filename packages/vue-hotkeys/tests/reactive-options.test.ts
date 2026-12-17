@@ -166,7 +166,11 @@ it('stops applying a recorder option the caller no longer passes', async () => {
 it('follows a hotkey changed in place in reactive state', async () => {
   const save = vi.fn(),
     go = vi.fn()
-  const settings = reactive({
+  const settings = reactive<{
+    save: { key: 'S' | 'D'; mod: boolean }
+    go: Array<'G' | 'H' | 'I'>
+    theme: string
+  }>({
     save: { key: 'S', mod: true },
     go: ['G', 'I'],
     theme: 'light',

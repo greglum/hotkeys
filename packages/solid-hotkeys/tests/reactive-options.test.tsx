@@ -170,7 +170,10 @@ it('waits for async recorder options instead of throwing', async () => {
 it('follows a hotkey changed in place in a store', () => {
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
   const save = vi.fn()
-  const [settings, setSettings] = createStore({
+  const [settings, setSettings] = createStore<{
+    save: { key: 'S' | 'D'; mod: boolean }
+    theme: string
+  }>({
     save: { key: 'S', mod: true },
     theme: 'light',
   })

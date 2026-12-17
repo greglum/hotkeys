@@ -18358,15 +18358,15 @@
       "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
     },
     "source:packages/solid-hotkeys/tests/reactive-options.test.tsx": {
-      "fingerprint": "2d6bec2a39410e21c615104aa6d57793cc58480461be44fc79609148a7c966d2",
+      "fingerprint": "c089615b6f488c39465ac9500f5cf8b24c7aa4ead0ddbec659757889b4420fc7",
       "snapshot": {
-        "packages/solid-hotkeys/tests/reactive-options.test.tsx": "a779fd20edb7a215ac86cfb794d8d302b80a8af81cf2cbdd3745a05c9da94172"
+        "packages/solid-hotkeys/tests/reactive-options.test.tsx": "5d10bd30ada56bb35c3147429f8f977c0cc4cf61821efd0bb92474b596ac94d2"
       },
-      "head": "68b8c3560c6f3abe714dbe3f7bc5530524495d48",
+      "head": "93b732583ca20ccd0c32f2d2e2126daab8fc0229",
       "outcome": "no-change",
-      "reason": "Vue and Solid adapters now track hotkey fields changed in place; skills already say hotkeys accept refs, getters and accessors and react to changes, and no API or option changed",
+      "reason": "Test-only change: typed the reactive state in the new in-place tests; skills unaffected",
       "evidence": [
-        "Changed: packages/solid-hotkeys/tests/reactive-options.test.tsx at 68b8c3560c6f3abe714dbe3f7bc5530524495d48"
+        "Changed: packages/solid-hotkeys/tests/reactive-options.test.tsx at 93b732583ca20ccd0c32f2d2e2126daab8fc0229"
       ]
     },
     "source:packages/solid-hotkeys/tsconfig.json": {
@@ -18527,15 +18527,15 @@
       ]
     },
     "source:packages/vue-hotkeys/tests/reactive-options.test.ts": {
-      "fingerprint": "200328da8bedc8257bb9c54f3f84a817a170f16e8cb0b7bceb237463db2799bc",
+      "fingerprint": "c73bd0b0864937d9110362d1496b0e9cd4d876a52a593aedc18946660b78e031",
       "snapshot": {
-        "packages/vue-hotkeys/tests/reactive-options.test.ts": "1cd6d51f81de847dc7f57a9f2e334934df86fc13f108126f44ffa855e64f52dd"
+        "packages/vue-hotkeys/tests/reactive-options.test.ts": "f818a78ff2bbccb7153eb8961d1b3aa2b47225e11730c5c960e9a2c0598cff13"
       },
-      "head": "5189365206d20d83261ff48da7a3a0a9b5912b02",
+      "head": "93b732583ca20ccd0c32f2d2e2126daab8fc0229",
       "outcome": "no-change",
-      "reason": "Vue and Solid adapters now track hotkey fields changed in place; skills already say hotkeys accept refs, getters and accessors and react to changes, and no API or option changed",
+      "reason": "Test-only change: typed the reactive state in the new in-place tests; skills unaffected",
       "evidence": [
-        "Changed: packages/vue-hotkeys/tests/reactive-options.test.ts at 5189365206d20d83261ff48da7a3a0a9b5912b02"
+        "Changed: packages/vue-hotkeys/tests/reactive-options.test.ts at 93b732583ca20ccd0c32f2d2e2126daab8fc0229"
       ]
     },
     "source:packages/vue-hotkeys/tests/vue-hotkeys.test.ts": {
