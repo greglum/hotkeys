@@ -223,3 +223,40 @@ it('follows a hotkey changed in place in reactive state', async () => {
     view.unmount()
   }
 })
+
+it("follows only the current platform's entry of a hotkey object", async () => {
+  const go = vi.fn()
+  const settings = reactive<{
+    nav: { default: Array<'G' | 'H' | 'J'>; mac: 'M' | 'N' }
+  }>({ nav: { default: ['G', 'H'], mac: 'M' } })
+  const view = mount(
+    defineComponent({
+      setup() {
+        useHotkey(() => settings.nav, go, { platform: 'windows' })
+        return () => h('div')
+      },
+    }),
+  )
+  const type = (key: string) =>
+    document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
+  try {
+    // Another platform's entry changes mid-sequence: the sequence goes on.
+    type('g')
+    settings.nav.mac = 'N'
+    await nextTick()
+    type('h')
+    expect(go).toHaveBeenCalledOnce()
+
+    // The current platform's entry changes in place: it registers again.
+    settings.nav.default[1] = 'J'
+    await nextTick()
+    type('g')
+    type('h')
+    expect(go).toHaveBeenCalledOnce()
+    type('g')
+    type('j')
+    expect(go).toHaveBeenCalledTimes(2)
+  } finally {
+    view.unmount()
+  }
+})

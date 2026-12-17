@@ -1,3 +1,4 @@
+import { resolveHotkeys } from '@tanstack/hotkeys'
 import {
   createHotkeyBindings,
   prepareHotkeyDefinitions,
@@ -196,9 +197,11 @@ export function useHotkeys(
             return element?.nodeType === 1 ? (element as HTMLElement) : null
           },
         })
-        // Serializing as `createHotkeyBindings` keys a hotkey reads each field
-        // here, so a hotkey changed in place registers again.
-        for (const { hotkey } of prepared) JSON.stringify(hotkey)
+        // Reading the hotkeys this registers on its platform tracks them, so a
+        // hotkey changed in place registers again. Another platform's entry
+        // isn't read, so changing it leaves the registration alone.
+        for (const { hotkey, options } of prepared)
+          JSON.stringify(resolveHotkeys(hotkey, options?.platform))
         return prepared
       },
       (definitions) => bindings.update(definitions),

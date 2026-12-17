@@ -1,3 +1,4 @@
+import { resolveHotkeys } from '@tanstack/hotkeys'
 import {
   createHotkeyBindings,
   prepareHotkeyDefinitions,
@@ -90,9 +91,11 @@ export function createHotkeys(
         // An unset target skips registration until the element exists.
         resolveTarget: (target) => target,
       })
-      // Serializing as `createHotkeyBindings` keys a hotkey reads each field
-      // here, so a hotkey changed in place registers again.
-      for (const { hotkey } of prepared) JSON.stringify(hotkey)
+      // Reading the hotkeys this registers on its platform tracks them, so a
+      // hotkey changed in place registers again. Another platform's entry
+      // isn't read, so changing it leaves the registration alone.
+      for (const { hotkey, options } of prepared)
+        JSON.stringify(resolveHotkeys(hotkey, options?.platform))
       return prepared
     },
     // The effect half is untracked, so registration writes do not re-run it.

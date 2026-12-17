@@ -215,3 +215,36 @@ it('follows a hotkey changed in place in a store', () => {
   warn.mockRestore()
   expect(strictReads).toEqual([])
 })
+
+it("follows only the current platform's entry of a hotkey object", () => {
+  const go = vi.fn()
+  const [settings, setSettings] = createStore<{
+    nav: { default: Array<'G' | 'H' | 'J'>; mac: 'M' | 'N' }
+  }>({ nav: { default: ['G', 'H'], mac: 'M' } })
+  render(() => {
+    createHotkey(() => settings.nav, go, { platform: 'windows' })
+    return null
+  })
+  const type = (key: string) =>
+    document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
+  // Another platform's entry changes mid-sequence: the sequence goes on.
+  type('g')
+  setSettings((draft) => {
+    draft.nav.mac = 'N'
+  })
+  flush()
+  type('h')
+  expect(go).toHaveBeenCalledOnce()
+
+  // The current platform's entry changes in place: it registers again.
+  setSettings((draft) => {
+    draft.nav.default[1] = 'J'
+  })
+  flush()
+  type('g')
+  type('h')
+  expect(go).toHaveBeenCalledOnce()
+  type('g')
+  type('j')
+  expect(go).toHaveBeenCalledTimes(2)
+})
