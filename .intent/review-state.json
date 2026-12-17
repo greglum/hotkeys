@@ -225,7 +225,7 @@
       ]
     },
     "skill:packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": {
-      "fingerprint": "83dd9058ceae13091034f0ecdf3da013436e97f56d833c853f6d1694eb598e13",
+      "fingerprint": "8c787e98a7fee2cc4be2d2dc045c13718ded9109304fc08b748e4469a7a960bf",
       "snapshot": {
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "7e7b8544534afc5614124cb181814c6b37a139250f290227a1a960855f5a12b7",
         "docs/framework/solid/quick-start.md": "9cf9315e9d3e73bc4703840c714d8c450bdeaf1ec115f9ef7c79ae28fca5cf6a",
@@ -234,13 +234,13 @@
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "b16aeb3268367f94619dbbf72f76f4cf34b17e3e7534336f50e03016117e66f8",
         "packages/solid-hotkeys/src/appHotkeys.ts": "801c663f70144e68b571812557b20aa538e9db860aaf43285f15d1d426b1134e",
         "packages/solid-hotkeys/src/createHotkey.ts": "5f2915b6fa0780e0698bcd88be8971e1373ae9b5062ffae037b61567711d0941",
-        "packages/solid-hotkeys/src/createHotkeys.ts": "ac95c68978f7aa2163c1d952424b074559e1916eecf397ed4cbe093edc076e2c"
+        "packages/solid-hotkeys/src/createHotkeys.ts": "a9fac189b746c89669bc23049a43150eaa4342287bf4fcc8bf97eea53d687347"
       },
-      "head": "25e26d8e824427e3f11e5d66f61eae8963a3077e",
+      "head": "dac8af837282e7aca4581e14fc6b82aab1da6cac",
       "outcome": "no-change",
-      "reason": "Vue and Solid adapters copy only the hotkey fields core reads, so hidden or extra fields are ignored; no API, option or documented usage changed",
+      "reason": "Vue and Solid adapters now read each hotkey field in the tracked half, so a hotkey changed in place registers again; no API, option or documented usage changed",
       "evidence": [
-        "Changed: packages/solid-hotkeys/src/createHotkeys.ts at 25e26d8e824427e3f11e5d66f61eae8963a3077e"
+        "Changed: packages/solid-hotkeys/src/createHotkeys.ts at dac8af837282e7aca4581e14fc6b82aab1da6cac"
       ]
     },
     "skill:packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": {
@@ -265,7 +265,7 @@
       ]
     },
     "skill:packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": {
-      "fingerprint": "e10e84cd7961408b44226f68ec4d934ea525c826dc460e904446c5edf91b0c3a",
+      "fingerprint": "b73f4b083202c71926f584f8971805d955fa6d7d71799a63ffe1b65f452d62eb",
       "snapshot": {
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "1de29388709e1de7fd0810718b8e3614e5711100edee678bf4f3856cb15f9337",
         "docs/framework/vue/quick-start.md": "5e4bd0e7122a1baa88b86bd01e4714e4778297bf35c0bc3b257b4830aa1c76fb",
@@ -276,17 +276,17 @@
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "f877578e2f6b10c3a31b34361f70ab8375fdb77ed0a5b7b1f2ae095c756b7bfb",
         "packages/vue-hotkeys/src/useHotkey.ts": "83605653cd8e0a12a3164eac8b661ec416fa7dfa347f153a1cef5cc82c039eac",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
-        "packages/vue-hotkeys/src/useHotkeys.ts": "2ece178a269c54a6a4dad2caea9fbacaca82cd449551726fc88d6f9397d9f03f"
+        "packages/vue-hotkeys/src/useHotkeys.ts": "b9af7349f56e6d374b3e5afb25bbb2414433e50f43517d9a51169a75f09d40d2"
       },
-      "head": "25e26d8e824427e3f11e5d66f61eae8963a3077e",
+      "head": "dac8af837282e7aca4581e14fc6b82aab1da6cac",
       "outcome": "no-change",
-      "reason": "Vue and Solid adapters copy only the hotkey fields core reads, so hidden or extra fields are ignored; no API, option or documented usage changed",
+      "reason": "Vue and Solid adapters now read each hotkey field in the tracked half, so a hotkey changed in place registers again; no API, option or documented usage changed",
       "evidence": [
-        "Changed: packages/vue-hotkeys/src/useHotkeys.ts at 25e26d8e824427e3f11e5d66f61eae8963a3077e"
+        "Changed: packages/vue-hotkeys/src/useHotkeys.ts at dac8af837282e7aca4581e14fc6b82aab1da6cac"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "edcde5891fdc62c15f55d4470e63d49f22c619bb834e41981269b836c35b895b",
+      "fingerprint": "8e56e12c6199abfc3a583137ccb65fab2d765348283f02fa7e55eec3ff2681e6",
       "snapshot": {
         "_artifacts/domain_map.yaml": "855419387c5f7f9285b8a511d0f7b2df254433cdb5bb8b2cb71ea4bc3dc28d0b",
         "_artifacts/skill_spec.md": "9079bf3bdf06ac2f0d65d6c088605800f46dfd79983cbf3b2cae06f27d0ebad1",
@@ -408,7 +408,7 @@
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "b16aeb3268367f94619dbbf72f76f4cf34b17e3e7534336f50e03016117e66f8",
         "packages/solid-hotkeys/src/appHotkeys.ts": "801c663f70144e68b571812557b20aa538e9db860aaf43285f15d1d426b1134e",
         "packages/solid-hotkeys/src/createHotkey.ts": "5f2915b6fa0780e0698bcd88be8971e1373ae9b5062ffae037b61567711d0941",
-        "packages/solid-hotkeys/src/createHotkeys.ts": "ac95c68978f7aa2163c1d952424b074559e1916eecf397ed4cbe093edc076e2c",
+        "packages/solid-hotkeys/src/createHotkeys.ts": "a9fac189b746c89669bc23049a43150eaa4342287bf4fcc8bf97eea53d687347",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "6efced203bd71891c819ebae16a78e3607a6f771ffde9b70b5dce5dbb6db9400",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "907cda7cc6bd0f96522cf0af8880556608d064debd659e18712da54daaf45a1d",
         "packages/svelte-hotkeys/src/HotkeysCtx.ts": "5bba64aea0ca5f79d54b098efb2f6392bdd86c75828cf9a7ef800595b440e83b",
@@ -424,13 +424,13 @@
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "f877578e2f6b10c3a31b34361f70ab8375fdb77ed0a5b7b1f2ae095c756b7bfb",
         "packages/vue-hotkeys/src/useHotkey.ts": "83605653cd8e0a12a3164eac8b661ec416fa7dfa347f153a1cef5cc82c039eac",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
-        "packages/vue-hotkeys/src/useHotkeys.ts": "2ece178a269c54a6a4dad2caea9fbacaca82cd449551726fc88d6f9397d9f03f"
+        "packages/vue-hotkeys/src/useHotkeys.ts": "b9af7349f56e6d374b3e5afb25bbb2414433e50f43517d9a51169a75f09d40d2"
       },
-      "head": "25e26d8e824427e3f11e5d66f61eae8963a3077e",
+      "head": "dac8af837282e7aca4581e14fc6b82aab1da6cac",
       "outcome": "no-change",
-      "reason": "Vue and Solid adapters copy only the hotkey fields core reads, so hidden or extra fields are ignored; no API, option or documented usage changed",
+      "reason": "Vue and Solid adapters now read each hotkey field in the tracked half, so a hotkey changed in place registers again; no API, option or documented usage changed",
       "evidence": [
-        "Changed: packages/solid-hotkeys/src/createHotkeys.ts, packages/vue-hotkeys/src/useHotkeys.ts at 25e26d8e824427e3f11e5d66f61eae8963a3077e"
+        "Changed: packages/solid-hotkeys/src/createHotkeys.ts, packages/vue-hotkeys/src/useHotkeys.ts at dac8af837282e7aca4581e14fc6b82aab1da6cac"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -18358,15 +18358,15 @@
       "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
     },
     "source:packages/solid-hotkeys/tests/reactive-options.test.tsx": {
-      "fingerprint": "6214dbc83092a152e5ebbf7df2bc1408c8bb69181adf834843c529945d88eaed",
+      "fingerprint": "c089615b6f488c39465ac9500f5cf8b24c7aa4ead0ddbec659757889b4420fc7",
       "snapshot": {
-        "packages/solid-hotkeys/tests/reactive-options.test.tsx": "189d00f167764e0633e87f1e33ac1843c81dd3af19cca28f041b350a14898360"
+        "packages/solid-hotkeys/tests/reactive-options.test.tsx": "5d10bd30ada56bb35c3147429f8f977c0cc4cf61821efd0bb92474b596ac94d2"
       },
-      "head": "25e26d8e824427e3f11e5d66f61eae8963a3077e",
+      "head": "dac8af837282e7aca4581e14fc6b82aab1da6cac",
       "outcome": "no-change",
-      "reason": "Vue and Solid adapters copy only the hotkey fields core reads, so hidden or extra fields are ignored; no API, option or documented usage changed",
+      "reason": "Vue and Solid adapters now read each hotkey field in the tracked half, so a hotkey changed in place registers again; no API, option or documented usage changed",
       "evidence": [
-        "Changed: packages/solid-hotkeys/tests/reactive-options.test.tsx at 25e26d8e824427e3f11e5d66f61eae8963a3077e"
+        "Changed: packages/solid-hotkeys/tests/reactive-options.test.tsx at dac8af837282e7aca4581e14fc6b82aab1da6cac"
       ]
     },
     "source:packages/solid-hotkeys/tsconfig.json": {
@@ -18527,15 +18527,15 @@
       ]
     },
     "source:packages/vue-hotkeys/tests/reactive-options.test.ts": {
-      "fingerprint": "31177f89227e7b6e4d329dc0c7fbf38bc7ece76bc18494b955aac8b5167f92c3",
+      "fingerprint": "c73bd0b0864937d9110362d1496b0e9cd4d876a52a593aedc18946660b78e031",
       "snapshot": {
-        "packages/vue-hotkeys/tests/reactive-options.test.ts": "18b0ea573fd0f18795eb1038beafae079b182565add9beb6c58faf6deab2ab7f"
+        "packages/vue-hotkeys/tests/reactive-options.test.ts": "f818a78ff2bbccb7153eb8961d1b3aa2b47225e11730c5c960e9a2c0598cff13"
       },
-      "head": "25e26d8e824427e3f11e5d66f61eae8963a3077e",
+      "head": "dac8af837282e7aca4581e14fc6b82aab1da6cac",
       "outcome": "no-change",
-      "reason": "Vue and Solid adapters copy only the hotkey fields core reads, so hidden or extra fields are ignored; no API, option or documented usage changed",
+      "reason": "Vue and Solid adapters now read each hotkey field in the tracked half, so a hotkey changed in place registers again; no API, option or documented usage changed",
       "evidence": [
-        "Changed: packages/vue-hotkeys/tests/reactive-options.test.ts at 25e26d8e824427e3f11e5d66f61eae8963a3077e"
+        "Changed: packages/vue-hotkeys/tests/reactive-options.test.ts at dac8af837282e7aca4581e14fc6b82aab1da6cac"
       ]
     },
     "source:packages/vue-hotkeys/tests/vue-hotkeys.test.ts": {

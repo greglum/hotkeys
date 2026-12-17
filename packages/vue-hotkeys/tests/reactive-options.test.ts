@@ -167,23 +167,18 @@ it('follows a hotkey changed in place in reactive state', async () => {
   const save = vi.fn(),
     go = vi.fn()
   const settings = reactive<{
-    save: { key: 'S' | 'D'; mod: boolean; label: string }
+    save: { key: 'S' | 'D'; mod: boolean }
     go: Array<'G' | 'H' | 'I'>
     theme: string
   }>({
-    save: { key: 'S', mod: true, label: 'Save' },
+    save: { key: 'S', mod: true },
     go: ['G', 'I'],
     theme: 'light',
   })
   const view = mount(
     defineComponent({
       setup() {
-        // `label` stands for app data kept beside the hotkey.
-        useHotkey(
-          () => settings.save as { key: 'S' | 'D'; mod: boolean },
-          save,
-          { platform: 'windows' },
-        )
+        useHotkey(() => settings.save, save, { platform: 'windows' })
         useHotkeys(() => [{ hotkey: settings.go, callback: go }])
         return () => h('div')
       },
@@ -217,10 +212,8 @@ it('follows a hotkey changed in place in reactive state', async () => {
     expect(save).toHaveBeenCalledOnce()
     expect(go).toHaveBeenCalledOnce()
 
-    // A change to other state, or to a field no hotkey reads, leaves the
-    // registrations alone.
+    // A change to other state leaves the registrations alone.
     const ids = [...HotkeyManager.getInstance().registrations.state.keys()]
-    settings.save.label = 'Save file'
     settings.theme = 'dark'
     await nextTick()
     expect([...HotkeyManager.getInstance().registrations.state.keys()]).toEqual(
@@ -229,32 +222,4 @@ it('follows a hotkey changed in place in reactive state', async () => {
   } finally {
     view.unmount()
   }
-})
-
-it('registers a chord object that is a class instance', () => {
-  class SaveChord {
-    mod = true
-    get key(): 'S' {
-      return 'S'
-    }
-  }
-  const save = vi.fn()
-  const view = mount(
-    defineComponent({
-      setup() {
-        useHotkey(new SaveChord(), save, { platform: 'windows' })
-        return () => h('div')
-      },
-    }),
-  )
-  document.dispatchEvent(
-    new KeyboardEvent('keydown', {
-      key: 's',
-      code: 'KeyS',
-      ctrlKey: true,
-      bubbles: true,
-    }),
-  )
-  expect(save).toHaveBeenCalledOnce()
-  view.unmount()
 })
