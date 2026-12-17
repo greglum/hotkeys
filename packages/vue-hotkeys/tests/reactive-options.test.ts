@@ -1,7 +1,7 @@
 import { HotkeyManager } from '@tanstack/hotkeys'
 import { mount } from '@vue/test-utils'
 import { afterEach, expect, it, vi } from 'vitest'
-import { defineComponent, h, ref, nextTick } from 'vue'
+import { defineComponent, h, nextTick, reactive, ref } from 'vue'
 import { HotkeysProvider } from '../src/HotkeysProvider'
 import { useHotkey } from '../src/useHotkey'
 import { useHotkeyRecorder } from '../src/useHotkeyRecorder'
@@ -161,4 +161,61 @@ it('stops applying a recorder option the caller no longer passes', async () => {
     }),
   )
   expect(onRecord).toHaveBeenCalledOnce()
+})
+
+it('follows a hotkey changed in place in reactive state', async () => {
+  const save = vi.fn(),
+    go = vi.fn()
+  const settings = reactive({
+    save: { key: 'S', mod: true },
+    go: ['G', 'I'],
+    theme: 'light',
+  })
+  const view = mount(
+    defineComponent({
+      setup() {
+        useHotkey(() => settings.save, save, { platform: 'windows' })
+        useHotkeys(() => [{ hotkey: settings.go, callback: go }])
+        return () => h('div')
+      },
+    }),
+  )
+  const chord = (key: string) =>
+    document.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key,
+        code: `Key${key.toUpperCase()}`,
+        ctrlKey: true,
+        bubbles: true,
+      }),
+    )
+  const type = (...keys: Array<string>) => {
+    for (const key of keys)
+      document.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true }),
+      )
+  }
+  try {
+    settings.save.key = 'D'
+    settings.go[1] = 'H'
+    await nextTick()
+    chord('s')
+    type('g', 'i')
+    expect(save).not.toHaveBeenCalled()
+    expect(go).not.toHaveBeenCalled()
+    chord('d')
+    type('g', 'h')
+    expect(save).toHaveBeenCalledOnce()
+    expect(go).toHaveBeenCalledOnce()
+
+    // A change to other state leaves the registrations alone.
+    const ids = [...HotkeyManager.getInstance().registrations.state.keys()]
+    settings.theme = 'dark'
+    await nextTick()
+    expect([...HotkeyManager.getInstance().registrations.state.keys()]).toEqual(
+      ids,
+    )
+  } finally {
+    view.unmount()
+  }
 })

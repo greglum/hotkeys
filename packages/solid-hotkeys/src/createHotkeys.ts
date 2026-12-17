@@ -83,13 +83,19 @@ export function createHotkeys(
     () => {
       // Track app hotkeys so registrations move with custom hotkeys.
       appHotkeys.state()
-      return prepareHotkeyDefinitions(resolveMaybeGetter(hotkeys), {
+      const prepared = prepareHotkeyDefinitions(resolveMaybeGetter(hotkeys), {
         appHotkeysStore: appHotkeys.store,
         defaults: defaultOptions().hotkey,
         commonOptions: resolveMaybeGetter(commonOptions),
         // An unset target skips registration until the element exists.
         resolveTarget: (target) => target,
       })
+      // A plain copy reads every field here, so a hotkey changed in place
+      // registers again, and registration never reads reactive state.
+      for (const definition of prepared)
+        if (definition.hotkey && typeof definition.hotkey === 'object')
+          definition.hotkey = JSON.parse(JSON.stringify(definition.hotkey))
+      return prepared
     },
     // The effect half is untracked, so registration writes do not re-run it.
     (definitions) => bindings.update(definitions),
