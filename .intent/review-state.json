@@ -225,7 +225,7 @@
       ]
     },
     "skill:packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": {
-      "fingerprint": "0ef07a9c7e5e32a7483911cff83d6be163cb1f50023b69222801933257250227",
+      "fingerprint": "d37652b4630c7f3db72406cc0cf0787ef1e070e685d8d294dccdca7f1a08650b",
       "snapshot": {
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "7e7b8544534afc5614124cb181814c6b37a139250f290227a1a960855f5a12b7",
         "docs/framework/solid/quick-start.md": "9cf9315e9d3e73bc4703840c714d8c450bdeaf1ec115f9ef7c79ae28fca5cf6a",
@@ -234,13 +234,13 @@
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "b16aeb3268367f94619dbbf72f76f4cf34b17e3e7534336f50e03016117e66f8",
         "packages/solid-hotkeys/src/appHotkeys.ts": "801c663f70144e68b571812557b20aa538e9db860aaf43285f15d1d426b1134e",
         "packages/solid-hotkeys/src/createHotkey.ts": "5f2915b6fa0780e0698bcd88be8971e1373ae9b5062ffae037b61567711d0941",
-        "packages/solid-hotkeys/src/createHotkeys.ts": "1b49da906cc5cf33decce0b36ec792de1749ec7b3f3d08af5fa3b0ec8056d15a"
+        "packages/solid-hotkeys/src/createHotkeys.ts": "142e6fec6bef1abbfa555a82a16d2437cfd7d3ae444dce71849e4fd29184fc18"
       },
-      "head": "5189365206d20d83261ff48da7a3a0a9b5912b02",
+      "head": "562484416f97f5cf924d88cf56044cb4a49dc7a3",
       "outcome": "no-change",
-      "reason": "Vue and Solid adapters now track hotkey fields changed in place; skills already say hotkeys accept refs, getters and accessors and react to changes, and no API or option changed",
+      "reason": "Vue and Solid adapters copy plain hotkey data field by field instead of a JSON round-trip, so class-instance chords keep working; no API, option or documented usage changed",
       "evidence": [
-        "Changed: packages/solid-hotkeys/src/createHotkeys.ts at 5189365206d20d83261ff48da7a3a0a9b5912b02"
+        "Changed: packages/solid-hotkeys/src/createHotkeys.ts at 562484416f97f5cf924d88cf56044cb4a49dc7a3"
       ]
     },
     "skill:packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": {
@@ -265,7 +265,7 @@
       ]
     },
     "skill:packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": {
-      "fingerprint": "7b2c60b01a19df8b2b5750773f6623d5854b726a8d187772bce5c566dc749d7b",
+      "fingerprint": "fc305bf39940bb9f9e1efc3c1c161f9211d823baf31409961e26997e8444d4c8",
       "snapshot": {
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "1de29388709e1de7fd0810718b8e3614e5711100edee678bf4f3856cb15f9337",
         "docs/framework/vue/quick-start.md": "5e4bd0e7122a1baa88b86bd01e4714e4778297bf35c0bc3b257b4830aa1c76fb",
@@ -276,17 +276,17 @@
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "f877578e2f6b10c3a31b34361f70ab8375fdb77ed0a5b7b1f2ae095c756b7bfb",
         "packages/vue-hotkeys/src/useHotkey.ts": "83605653cd8e0a12a3164eac8b661ec416fa7dfa347f153a1cef5cc82c039eac",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
-        "packages/vue-hotkeys/src/useHotkeys.ts": "8832f35f32995d4bfe72273a07ac17860852dc395d7baf6bc2a98815018ad6b8"
+        "packages/vue-hotkeys/src/useHotkeys.ts": "972f6dc9d4e319aca88e1987e8aeb826b10d194d0f5f9510e916bddb2f7a2115"
       },
-      "head": "5189365206d20d83261ff48da7a3a0a9b5912b02",
+      "head": "562484416f97f5cf924d88cf56044cb4a49dc7a3",
       "outcome": "no-change",
-      "reason": "Vue and Solid adapters now track hotkey fields changed in place; skills already say hotkeys accept refs, getters and accessors and react to changes, and no API or option changed",
+      "reason": "Vue and Solid adapters copy plain hotkey data field by field instead of a JSON round-trip, so class-instance chords keep working; no API, option or documented usage changed",
       "evidence": [
-        "Changed: packages/vue-hotkeys/src/useHotkeys.ts at 5189365206d20d83261ff48da7a3a0a9b5912b02"
+        "Changed: packages/vue-hotkeys/src/useHotkeys.ts at 562484416f97f5cf924d88cf56044cb4a49dc7a3"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "739992cce3caf343544235199d204f76e379d8c55fa7bdd5cbe331650344b9c1",
+      "fingerprint": "e4250140352adeaefce7a6367a97dedbd9fe181afdd51cf61f773365dc7ae756",
       "snapshot": {
         "_artifacts/domain_map.yaml": "855419387c5f7f9285b8a511d0f7b2df254433cdb5bb8b2cb71ea4bc3dc28d0b",
         "_artifacts/skill_spec.md": "9079bf3bdf06ac2f0d65d6c088605800f46dfd79983cbf3b2cae06f27d0ebad1",
@@ -408,7 +408,7 @@
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "b16aeb3268367f94619dbbf72f76f4cf34b17e3e7534336f50e03016117e66f8",
         "packages/solid-hotkeys/src/appHotkeys.ts": "801c663f70144e68b571812557b20aa538e9db860aaf43285f15d1d426b1134e",
         "packages/solid-hotkeys/src/createHotkey.ts": "5f2915b6fa0780e0698bcd88be8971e1373ae9b5062ffae037b61567711d0941",
-        "packages/solid-hotkeys/src/createHotkeys.ts": "1b49da906cc5cf33decce0b36ec792de1749ec7b3f3d08af5fa3b0ec8056d15a",
+        "packages/solid-hotkeys/src/createHotkeys.ts": "142e6fec6bef1abbfa555a82a16d2437cfd7d3ae444dce71849e4fd29184fc18",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "6efced203bd71891c819ebae16a78e3607a6f771ffde9b70b5dce5dbb6db9400",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "907cda7cc6bd0f96522cf0af8880556608d064debd659e18712da54daaf45a1d",
         "packages/svelte-hotkeys/src/HotkeysCtx.ts": "5bba64aea0ca5f79d54b098efb2f6392bdd86c75828cf9a7ef800595b440e83b",
@@ -424,13 +424,13 @@
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "f877578e2f6b10c3a31b34361f70ab8375fdb77ed0a5b7b1f2ae095c756b7bfb",
         "packages/vue-hotkeys/src/useHotkey.ts": "83605653cd8e0a12a3164eac8b661ec416fa7dfa347f153a1cef5cc82c039eac",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
-        "packages/vue-hotkeys/src/useHotkeys.ts": "8832f35f32995d4bfe72273a07ac17860852dc395d7baf6bc2a98815018ad6b8"
+        "packages/vue-hotkeys/src/useHotkeys.ts": "972f6dc9d4e319aca88e1987e8aeb826b10d194d0f5f9510e916bddb2f7a2115"
       },
-      "head": "5189365206d20d83261ff48da7a3a0a9b5912b02",
+      "head": "562484416f97f5cf924d88cf56044cb4a49dc7a3",
       "outcome": "no-change",
-      "reason": "Vue and Solid adapters now track hotkey fields changed in place; skills already say hotkeys accept refs, getters and accessors and react to changes, and no API or option changed",
+      "reason": "Vue and Solid adapters copy plain hotkey data field by field instead of a JSON round-trip, so class-instance chords keep working; no API, option or documented usage changed",
       "evidence": [
-        "Changed: packages/solid-hotkeys/src/createHotkeys.ts, packages/vue-hotkeys/src/useHotkeys.ts at 5189365206d20d83261ff48da7a3a0a9b5912b02"
+        "Changed: packages/solid-hotkeys/src/createHotkeys.ts, packages/vue-hotkeys/src/useHotkeys.ts at 562484416f97f5cf924d88cf56044cb4a49dc7a3"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -18358,15 +18358,15 @@
       "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
     },
     "source:packages/solid-hotkeys/tests/reactive-options.test.tsx": {
-      "fingerprint": "c089615b6f488c39465ac9500f5cf8b24c7aa4ead0ddbec659757889b4420fc7",
+      "fingerprint": "b33dbe77d3eaf47cb185204b0d11888f278d29a9dc9a26700153372976ba3591",
       "snapshot": {
-        "packages/solid-hotkeys/tests/reactive-options.test.tsx": "5d10bd30ada56bb35c3147429f8f977c0cc4cf61821efd0bb92474b596ac94d2"
+        "packages/solid-hotkeys/tests/reactive-options.test.tsx": "8e748e481be505a11ffa4bfaca9f6d6a3f68474addda333111f382ec6aec7b90"
       },
-      "head": "93b732583ca20ccd0c32f2d2e2126daab8fc0229",
+      "head": "562484416f97f5cf924d88cf56044cb4a49dc7a3",
       "outcome": "no-change",
-      "reason": "Test-only change: typed the reactive state in the new in-place tests; skills unaffected",
+      "reason": "Vue and Solid adapters copy plain hotkey data field by field instead of a JSON round-trip, so class-instance chords keep working; no API, option or documented usage changed",
       "evidence": [
-        "Changed: packages/solid-hotkeys/tests/reactive-options.test.tsx at 93b732583ca20ccd0c32f2d2e2126daab8fc0229"
+        "Changed: packages/solid-hotkeys/tests/reactive-options.test.tsx at 562484416f97f5cf924d88cf56044cb4a49dc7a3"
       ]
     },
     "source:packages/solid-hotkeys/tsconfig.json": {
@@ -18527,15 +18527,15 @@
       ]
     },
     "source:packages/vue-hotkeys/tests/reactive-options.test.ts": {
-      "fingerprint": "c73bd0b0864937d9110362d1496b0e9cd4d876a52a593aedc18946660b78e031",
+      "fingerprint": "aa007ce0d021c75457ac5790811b0e7986adf99ac7b512df9932f5b6b7500434",
       "snapshot": {
-        "packages/vue-hotkeys/tests/reactive-options.test.ts": "f818a78ff2bbccb7153eb8961d1b3aa2b47225e11730c5c960e9a2c0598cff13"
+        "packages/vue-hotkeys/tests/reactive-options.test.ts": "8440bc0e6ea61ef042f57b23ffdac4f58f28e8130af6bb36f7d0d902d5dca4c7"
       },
-      "head": "93b732583ca20ccd0c32f2d2e2126daab8fc0229",
+      "head": "562484416f97f5cf924d88cf56044cb4a49dc7a3",
       "outcome": "no-change",
-      "reason": "Test-only change: typed the reactive state in the new in-place tests; skills unaffected",
+      "reason": "Vue and Solid adapters copy plain hotkey data field by field instead of a JSON round-trip, so class-instance chords keep working; no API, option or documented usage changed",
       "evidence": [
-        "Changed: packages/vue-hotkeys/tests/reactive-options.test.ts at 93b732583ca20ccd0c32f2d2e2126daab8fc0229"
+        "Changed: packages/vue-hotkeys/tests/reactive-options.test.ts at 562484416f97f5cf924d88cf56044cb4a49dc7a3"
       ]
     },
     "source:packages/vue-hotkeys/tests/vue-hotkeys.test.ts": {

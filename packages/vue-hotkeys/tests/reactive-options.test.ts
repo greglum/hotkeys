@@ -223,3 +223,31 @@ it('follows a hotkey changed in place in reactive state', async () => {
     view.unmount()
   }
 })
+
+it('registers a chord object that is a class instance', () => {
+  class SaveChord {
+    mod = true
+    get key(): 'S' {
+      return 'S'
+    }
+  }
+  const save = vi.fn()
+  const view = mount(
+    defineComponent({
+      setup() {
+        useHotkey(new SaveChord(), save, { platform: 'windows' })
+        return () => h('div')
+      },
+    }),
+  )
+  document.dispatchEvent(
+    new KeyboardEvent('keydown', {
+      key: 's',
+      code: 'KeyS',
+      ctrlKey: true,
+      bubbles: true,
+    }),
+  )
+  expect(save).toHaveBeenCalledOnce()
+  view.unmount()
+})

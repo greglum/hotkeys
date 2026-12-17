@@ -139,6 +139,24 @@ function resolveEnabled<T extends { enabled?: MaybeRefOrGetter<boolean> }>(
 }
 
 /**
+ * Copies arrays and plain objects field by field. Reading every field tracks
+ * it, and the copy keeps registration from reading reactive state. Other
+ * objects, such as class instances, are returned as they are.
+ */
+function plainCopy(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(plainCopy)
+  if (!value || typeof value !== 'object') return value
+  const proto = Object.getPrototypeOf(value)
+  if (proto !== Object.prototype && proto !== null) return value
+  return Object.fromEntries(
+    Object.getOwnPropertyNames(value).map((name) => [
+      name,
+      plainCopy((value as Record<string, unknown>)[name]),
+    ]),
+  )
+}
+
+/**
  * Vue composable for registering several hotkeys at once: chords, sequences,
  * and app hotkeys. The list, each hotkey, and options may be refs or getters.
  *
@@ -196,11 +214,12 @@ export function useHotkeys(
             return element?.nodeType === 1 ? (element as HTMLElement) : null
           },
         })
-        // A plain copy reads every field here, so a hotkey changed in place
-        // registers again, and registration never reads reactive state.
+        // Copying reads every field here, so a hotkey changed in place
+        // registers again.
         for (const definition of prepared)
-          if (definition.hotkey && typeof definition.hotkey === 'object')
-            definition.hotkey = JSON.parse(JSON.stringify(definition.hotkey))
+          definition.hotkey = plainCopy(
+            definition.hotkey,
+          ) as typeof definition.hotkey
         return prepared
       },
       (definitions) => bindings.update(definitions),

@@ -215,3 +215,26 @@ it('follows a hotkey changed in place in a store', () => {
   warn.mockRestore()
   expect(strictReads).toEqual([])
 })
+
+it('registers a chord object that is a class instance', () => {
+  class SaveChord {
+    mod = true
+    get key(): 'S' {
+      return 'S'
+    }
+  }
+  const save = vi.fn()
+  render(() => {
+    createHotkey(new SaveChord(), save, { platform: 'windows' })
+    return null
+  })
+  document.dispatchEvent(
+    new KeyboardEvent('keydown', {
+      key: 's',
+      code: 'KeyS',
+      ctrlKey: true,
+      bubbles: true,
+    }),
+  )
+  expect(save).toHaveBeenCalledOnce()
+})

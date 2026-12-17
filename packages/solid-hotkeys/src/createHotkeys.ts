@@ -51,6 +51,24 @@ export function defineHotkey<const T extends AdapterHotkeyInput>(
 }
 
 /**
+ * Copies arrays and plain objects field by field. Reading every field tracks
+ * it, and the copy keeps registration from reading reactive state. Other
+ * objects, such as class instances, are returned as they are.
+ */
+function plainCopy(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(plainCopy)
+  if (!value || typeof value !== 'object') return value
+  const proto = Object.getPrototypeOf(value)
+  if (proto !== Object.prototype && proto !== null) return value
+  return Object.fromEntries(
+    Object.getOwnPropertyNames(value).map((name) => [
+      name,
+      plainCopy((value as Record<string, unknown>)[name]),
+    ]),
+  )
+}
+
+/**
  * Solid primitive for registering several hotkeys at once: chords, sequences,
  * and app hotkeys. Pass an accessor for a reactive list.
  *
@@ -90,11 +108,12 @@ export function createHotkeys(
         // An unset target skips registration until the element exists.
         resolveTarget: (target) => target,
       })
-      // A plain copy reads every field here, so a hotkey changed in place
-      // registers again, and registration never reads reactive state.
+      // Copying reads every field here, so a hotkey changed in place
+      // registers again.
       for (const definition of prepared)
-        if (definition.hotkey && typeof definition.hotkey === 'object')
-          definition.hotkey = JSON.parse(JSON.stringify(definition.hotkey))
+        definition.hotkey = plainCopy(
+          definition.hotkey,
+        ) as typeof definition.hotkey
       return prepared
     },
     // The effect half is untracked, so registration writes do not re-run it.
