@@ -171,14 +171,19 @@ it('follows a hotkey changed in place in a store', () => {
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
   const save = vi.fn()
   const [settings, setSettings] = createStore<{
-    save: { key: 'S' | 'D'; mod: boolean }
+    save: { key: 'S' | 'D'; mod: boolean; label: string }
     theme: string
   }>({
-    save: { key: 'S', mod: true },
+    save: { key: 'S', mod: true, label: 'Save' },
     theme: 'light',
   })
   function Child() {
-    createHotkey(() => settings.save, save, { platform: 'windows' })
+    // `label` stands for app data kept beside the hotkey.
+    createHotkey(
+      () => settings.save as { key: 'S' | 'D'; mod: boolean },
+      save,
+      { platform: 'windows' },
+    )
     return null
   }
   render(() => <Child />)
@@ -200,9 +205,11 @@ it('follows a hotkey changed in place in a store', () => {
   chord('d')
   expect(save).toHaveBeenCalledOnce()
 
-  // A change to other state leaves the registration alone.
+  // A change to other state, or to a field no hotkey reads, leaves the
+  // registration alone.
   const ids = [...HotkeyManager.getInstance().registrations.state.keys()]
   setSettings((draft) => {
+    draft.save.label = 'Save file'
     draft.theme = 'dark'
   })
   flush()

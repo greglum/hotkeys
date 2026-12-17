@@ -138,22 +138,37 @@ function resolveEnabled<T extends { enabled?: MaybeRefOrGetter<boolean> }>(
   return enabled === undefined ? rest : { ...rest, enabled: toValue(enabled) }
 }
 
+// The fields core reads from a chord object or a hotkey object.
+const HOTKEY_FIELDS = [
+  'key',
+  'code',
+  'mod',
+  'ctrl',
+  'shift',
+  'alt',
+  'meta',
+  'default',
+  'mac',
+  'windows',
+  'linux',
+  'alternates',
+] as const
+
 /**
- * Copies arrays and plain objects field by field. Reading every field tracks
+ * Copies a hotkey through the fields core reads. Reading each field tracks
  * it, and the copy keeps registration from reading reactive state. Other
- * objects, such as class instances, are returned as they are.
+ * fields are left out, so changing them registers nothing again.
  */
-function plainCopy(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(plainCopy)
+function copyHotkey(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(copyHotkey)
   if (!value || typeof value !== 'object') return value
-  const proto = Object.getPrototypeOf(value)
-  if (proto !== Object.prototype && proto !== null) return value
-  return Object.fromEntries(
-    Object.getOwnPropertyNames(value).map((name) => [
-      name,
-      plainCopy((value as Record<string, unknown>)[name]),
-    ]),
-  )
+  const copy: Record<string, unknown> = {}
+  for (const field of HOTKEY_FIELDS) {
+    const fieldValue = (value as Record<string, unknown>)[field]
+    if (fieldValue !== undefined || field in value)
+      copy[field] = copyHotkey(fieldValue)
+  }
+  return copy
 }
 
 /**
@@ -217,7 +232,7 @@ export function useHotkeys(
         // Copying reads every field here, so a hotkey changed in place
         // registers again.
         for (const definition of prepared)
-          definition.hotkey = plainCopy(
+          definition.hotkey = copyHotkey(
             definition.hotkey,
           ) as typeof definition.hotkey
         return prepared
