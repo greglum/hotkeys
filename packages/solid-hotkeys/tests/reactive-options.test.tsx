@@ -1,6 +1,6 @@
 import { cleanup, render } from '@solidjs/testing-library'
 import { HotkeyManager } from '@tanstack/hotkeys'
-import { Loading, createMemo, createSignal, flush } from 'solid-js'
+import { Loading, createMemo, createSignal, createStore, flush } from 'solid-js'
 import { afterEach, expect, it, vi } from 'vitest'
 import { HotkeysProvider } from '../src/HotkeysProvider'
 import { createHotkey } from '../src/createHotkey'
@@ -165,4 +165,86 @@ it('waits for async recorder options instead of throwing', async () => {
   recorder.startRecording()
   recorder.cancelRecording()
   expect(onCancel).toHaveBeenCalledOnce()
+})
+
+it('follows a hotkey changed in place in a store', () => {
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+  const save = vi.fn()
+  const [settings, setSettings] = createStore<{
+    save: { key: 'S' | 'D'; mod: boolean }
+    theme: string
+  }>({
+    save: { key: 'S', mod: true },
+    theme: 'light',
+  })
+  function Child() {
+    createHotkey(() => settings.save, save, { platform: 'windows' })
+    return null
+  }
+  render(() => <Child />)
+  const chord = (key: string) =>
+    document.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key,
+        code: `Key${key.toUpperCase()}`,
+        ctrlKey: true,
+        bubbles: true,
+      }),
+    )
+  setSettings((draft) => {
+    draft.save.key = 'D'
+  })
+  flush()
+  chord('s')
+  expect(save).not.toHaveBeenCalled()
+  chord('d')
+  expect(save).toHaveBeenCalledOnce()
+
+  // A change to other state leaves the registration alone.
+  const ids = [...HotkeyManager.getInstance().registrations.state.keys()]
+  setSettings((draft) => {
+    draft.theme = 'dark'
+  })
+  flush()
+  expect([...HotkeyManager.getInstance().registrations.state.keys()]).toEqual(
+    ids,
+  )
+  const strictReads = warn.mock.calls.filter(([message]) =>
+    String(message).includes('STRICT_READ_UNTRACKED'),
+  )
+  warn.mockRestore()
+  expect(strictReads).toEqual([])
+})
+
+it("follows only the current platform's entry of a hotkey object", () => {
+  const go = vi.fn()
+  const [settings, setSettings] = createStore<{
+    nav: { default: Array<'G' | 'H' | 'J'>; mac: 'M' | 'N' }
+  }>({ nav: { default: ['G', 'H'], mac: 'M' } })
+  render(() => {
+    createHotkey(() => settings.nav, go, { platform: 'windows' })
+    return null
+  })
+  const type = (key: string) =>
+    document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
+  // Another platform's entry changes mid-sequence: the sequence goes on.
+  type('g')
+  setSettings((draft) => {
+    draft.nav.mac = 'N'
+  })
+  flush()
+  type('h')
+  expect(go).toHaveBeenCalledOnce()
+
+  // The current platform's entry changes in place: it registers again.
+  setSettings((draft) => {
+    draft.nav.default[1] = 'J'
+  })
+  flush()
+  type('g')
+  type('h')
+  expect(go).toHaveBeenCalledOnce()
+  type('g')
+  type('j')
+  expect(go).toHaveBeenCalledTimes(2)
 })

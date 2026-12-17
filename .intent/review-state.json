@@ -225,7 +225,7 @@
       ]
     },
     "skill:packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md": {
-      "fingerprint": "01a98f53e5d5af6ae64ecd31f8a1ca6e9191ae78e7e634fee42a95bf00041220",
+      "fingerprint": "2cc81dafc18bf2d0ae60b91015839b990798da863541ab3fc33c8ae2f924710d",
       "snapshot": {
         "docs/framework/solid/guides/hotkeys-provider-and-scopes.md": "7e7b8544534afc5614124cb181814c6b37a139250f290227a1a960855f5a12b7",
         "docs/framework/solid/quick-start.md": "9cf9315e9d3e73bc4703840c714d8c450bdeaf1ec115f9ef7c79ae28fca5cf6a",
@@ -234,13 +234,13 @@
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "b16aeb3268367f94619dbbf72f76f4cf34b17e3e7534336f50e03016117e66f8",
         "packages/solid-hotkeys/src/appHotkeys.ts": "801c663f70144e68b571812557b20aa538e9db860aaf43285f15d1d426b1134e",
         "packages/solid-hotkeys/src/createHotkey.ts": "5f2915b6fa0780e0698bcd88be8971e1373ae9b5062ffae037b61567711d0941",
-        "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262"
+        "packages/solid-hotkeys/src/createHotkeys.ts": "e7557ee8b27a983c63b796ca587be03a2fcdbdbd0efa850339e9abe83f58a4e0"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "7fe3a8b579cf0d5ebbe1b275e232b89acbd6e0fd",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Vue and Solid adapters now track the hotkeys a hotkey registers on its platform, so an in-place change to them registers again; no API, option or documented usage changed",
       "evidence": [
-        "Changed: packages/solid-hotkeys/src/appHotkeys.ts at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: packages/solid-hotkeys/src/createHotkeys.ts at 7fe3a8b579cf0d5ebbe1b275e232b89acbd6e0fd"
       ]
     },
     "skill:packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": {
@@ -265,7 +265,7 @@
       ]
     },
     "skill:packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md": {
-      "fingerprint": "e176fea74cf5bd35894b2431bfae793f183846cd30e6087612310ae26188e2a3",
+      "fingerprint": "044016f0e467658e840cfb45733a2cf4ff65c88120b6d401239bbf538176bb80",
       "snapshot": {
         "docs/framework/vue/guides/hotkeys-provider-and-scopes.md": "1de29388709e1de7fd0810718b8e3614e5711100edee678bf4f3856cb15f9337",
         "docs/framework/vue/quick-start.md": "5e4bd0e7122a1baa88b86bd01e4714e4778297bf35c0bc3b257b4830aa1c76fb",
@@ -276,17 +276,17 @@
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "f877578e2f6b10c3a31b34361f70ab8375fdb77ed0a5b7b1f2ae095c756b7bfb",
         "packages/vue-hotkeys/src/useHotkey.ts": "83605653cd8e0a12a3164eac8b661ec416fa7dfa347f153a1cef5cc82c039eac",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
-        "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
+        "packages/vue-hotkeys/src/useHotkeys.ts": "554c3cb902fc5f3e99b04e20b830ca2a5c80683b9739189bd4ba3ae548fec2a0"
       },
-      "head": "311dd91583c3358a7de94e2370f3881312ee16eb",
-      "outcome": "updated",
-      "reason": "Set library_version to 1.0.0 for the first 1.0 release",
+      "head": "7fe3a8b579cf0d5ebbe1b275e232b89acbd6e0fd",
+      "outcome": "no-change",
+      "reason": "Vue and Solid adapters now track the hotkeys a hotkey registers on its platform, so an in-place change to them registers again; no API, option or documented usage changed",
       "evidence": [
-        "Changed: packages/vue-hotkeys/skills/vue-hotkeys/SKILL.md at 311dd91583c3358a7de94e2370f3881312ee16eb"
+        "Changed: packages/vue-hotkeys/src/useHotkeys.ts at 7fe3a8b579cf0d5ebbe1b275e232b89acbd6e0fd"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9e3dcd99c89be26983c29b38ed3adce13d6565c914de39cb237d53cd78ad3e7d",
+      "fingerprint": "862e3766b7afd54a030b06f6ae7ff44e1eca037660743a82580888165aea3d58",
       "snapshot": {
         "_artifacts/domain_map.yaml": "855419387c5f7f9285b8a511d0f7b2df254433cdb5bb8b2cb71ea4bc3dc28d0b",
         "_artifacts/skill_spec.md": "9079bf3bdf06ac2f0d65d6c088605800f46dfd79983cbf3b2cae06f27d0ebad1",
@@ -408,7 +408,7 @@
         "packages/solid-hotkeys/src/HotkeysProvider.tsx": "b16aeb3268367f94619dbbf72f76f4cf34b17e3e7534336f50e03016117e66f8",
         "packages/solid-hotkeys/src/appHotkeys.ts": "801c663f70144e68b571812557b20aa538e9db860aaf43285f15d1d426b1134e",
         "packages/solid-hotkeys/src/createHotkey.ts": "5f2915b6fa0780e0698bcd88be8971e1373ae9b5062ffae037b61567711d0941",
-        "packages/solid-hotkeys/src/createHotkeys.ts": "6caeb2c97fdbd9efd7660141ef4a3f2385f561ac461a2fc7dce7e5e473621262",
+        "packages/solid-hotkeys/src/createHotkeys.ts": "e7557ee8b27a983c63b796ca587be03a2fcdbdbd0efa850339e9abe83f58a4e0",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/SKILL.md": "6efced203bd71891c819ebae16a78e3607a6f771ffde9b70b5dce5dbb6db9400",
         "packages/svelte-hotkeys/skills/svelte-hotkeys/references/app-hotkeys.md": "907cda7cc6bd0f96522cf0af8880556608d064debd659e18712da54daaf45a1d",
         "packages/svelte-hotkeys/src/HotkeysCtx.ts": "5bba64aea0ca5f79d54b098efb2f6392bdd86c75828cf9a7ef800595b440e83b",
@@ -424,13 +424,13 @@
         "packages/vue-hotkeys/src/useAppHotkeys.ts": "f877578e2f6b10c3a31b34361f70ab8375fdb77ed0a5b7b1f2ae095c756b7bfb",
         "packages/vue-hotkeys/src/useHotkey.ts": "83605653cd8e0a12a3164eac8b661ec416fa7dfa347f153a1cef5cc82c039eac",
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
-        "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
+        "packages/vue-hotkeys/src/useHotkeys.ts": "554c3cb902fc5f3e99b04e20b830ca2a5c80683b9739189bd4ba3ae548fec2a0"
       },
-      "head": "7e6a54f65c351eb57c4cd4651425c8e74f98c3ac",
+      "head": "7fe3a8b579cf0d5ebbe1b275e232b89acbd6e0fd",
       "outcome": "no-change",
-      "reason": "Unchanged app hotkeys and Solid list rows keep their objects across a rebind or a customHotkeys update; generated reference docs only moved source line links. API, types and documented usage are unchanged, so skills and planning records need no update",
+      "reason": "Vue and Solid adapters now track the hotkeys a hotkey registers on its platform, so an in-place change to them registers again; no API, option or documented usage changed",
       "evidence": [
-        "Changed: packages/hotkeys/src/app-hotkeys.ts, packages/solid-hotkeys/src/appHotkeys.ts at 7e6a54f65c351eb57c4cd4651425c8e74f98c3ac"
+        "Changed: packages/solid-hotkeys/src/createHotkeys.ts, packages/vue-hotkeys/src/useHotkeys.ts at 7fe3a8b579cf0d5ebbe1b275e232b89acbd6e0fd"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -18358,14 +18358,16 @@
       "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
     },
     "source:packages/solid-hotkeys/tests/reactive-options.test.tsx": {
-      "fingerprint": "457ad484aa8fde1833a0e9b277d3275c2693fc58ec297a2b7b39cac6b4958fda",
+      "fingerprint": "436624cef791f22d9fe8adb821f97b4ba4500c4bd4a7aee2d7b74485650b0408",
       "snapshot": {
-        "packages/solid-hotkeys/tests/reactive-options.test.tsx": "3c01040224a8fcbbd0c2b9cbae392c1e32cfcc38c0a7d7fe8181019b878524db"
+        "packages/solid-hotkeys/tests/reactive-options.test.tsx": "27ec57370f607af6b6400227925ed69921fb32ab64030a0184debfa667607608"
       },
-      "head": "56348ac9b038be0fd612a8d895f49db991466190",
+      "head": "7fe3a8b579cf0d5ebbe1b275e232b89acbd6e0fd",
       "outcome": "no-change",
-      "reason": "Solid 2 port of this file (imports, effects, attributes, versions), a formatting change, or a regenerated reference page. The solid-hotkeys skill covers the guidance change.",
-      "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
+      "reason": "Vue and Solid adapters now track the hotkeys a hotkey registers on its platform, so an in-place change to them registers again; no API, option or documented usage changed",
+      "evidence": [
+        "Changed: packages/solid-hotkeys/tests/reactive-options.test.tsx at 7fe3a8b579cf0d5ebbe1b275e232b89acbd6e0fd"
+      ]
     },
     "source:packages/solid-hotkeys/tsconfig.json": {
       "fingerprint": "e33cada837732aad7ea6f929770aa30d3655b7005f8a861f626d49c341b0d886",
@@ -18525,14 +18527,16 @@
       ]
     },
     "source:packages/vue-hotkeys/tests/reactive-options.test.ts": {
-      "fingerprint": "253ebe3dc694302c1844923c338a331d413856b388f88bbc4c0b47280d93d395",
+      "fingerprint": "4f8754c0723ec0334292938b813367072c5c4edb7692558343e927b9988b915d",
       "snapshot": {
-        "packages/vue-hotkeys/tests/reactive-options.test.ts": "3b588c4912e600edd26cc20eebaf9d54bb6b9043920d8409c725ba5c20e29172"
+        "packages/vue-hotkeys/tests/reactive-options.test.ts": "af5dba3ebec3d99909db09f3c324b10d36de113deb06ae1edecce12474199a65"
       },
-      "head": "fc48fc09f82cd285da5e0991948d604cec2a3263",
+      "head": "7fe3a8b579cf0d5ebbe1b275e232b89acbd6e0fd",
       "outcome": "no-change",
-      "reason": "Recorder lifecycle fixes, examples and guides; covered by tests.",
-      "evidence": ["Core 2,001 tests, adapter suites, e2e"]
+      "reason": "Vue and Solid adapters now track the hotkeys a hotkey registers on its platform, so an in-place change to them registers again; no API, option or documented usage changed",
+      "evidence": [
+        "Changed: packages/vue-hotkeys/tests/reactive-options.test.ts at 7fe3a8b579cf0d5ebbe1b275e232b89acbd6e0fd"
+      ]
     },
     "source:packages/vue-hotkeys/tests/vue-hotkeys.test.ts": {
       "fingerprint": "6881e260736cdd0e9b5538be3f7ed89db948826bc88d801a2e2b50e3ffd89644",
