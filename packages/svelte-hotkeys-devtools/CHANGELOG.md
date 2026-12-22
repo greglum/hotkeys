@@ -1,5 +1,19 @@
 # @tanstack/svelte-hotkeys-devtools
 
+## 1.0.2
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @tanstack/hotkeys-devtools@1.15.2
+
+## 1.0.1
+
+### Patch Changes
+
+- Updated dependencies [[`4ea4c61`](https://github.com/TanStack/hotkeys/commit/4ea4c6104911452c9a44f544c92d60abda933031)]:
+  - @tanstack/hotkeys-devtools@1.15.1
+
 ## 1.0.0
 
 ### Major Changes
