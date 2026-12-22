@@ -1,9 +1,10 @@
+import { resolveHotkeys } from '@tanstack/hotkeys'
 import {
   createHotkeyBindings,
   prepareHotkeyDefinitions,
   resolveMaybeGetter,
 } from '@tanstack/hotkeys/adapter'
-import { createEffect, onCleanup } from 'solid-js'
+import { createEffect, onCleanup, untrack } from 'solid-js'
 import {
   useAppHotkeysStoreSource,
   useDefaultHotkeysOptionsSource,
@@ -83,15 +84,22 @@ export function createHotkeys(
     () => {
       // Track app hotkeys so registrations move with custom hotkeys.
       appHotkeys.state()
-      return prepareHotkeyDefinitions(resolveMaybeGetter(hotkeys), {
+      const prepared = prepareHotkeyDefinitions(resolveMaybeGetter(hotkeys), {
         appHotkeysStore: appHotkeys.store,
         defaults: defaultOptions().hotkey,
         commonOptions: resolveMaybeGetter(commonOptions),
         // An unset target skips registration until the element exists.
         resolveTarget: (target) => target,
       })
+      // Reading the hotkeys this registers on its platform tracks them, so a
+      // hotkey changed in place registers again. Another platform's entry
+      // isn't read, so changing it leaves the registration alone.
+      for (const { hotkey, options } of prepared)
+        JSON.stringify(resolveHotkeys(hotkey, options?.platform))
+      return prepared
     },
     // The effect half is untracked, so registration writes do not re-run it.
-    (definitions) => bindings.update(definitions),
+    // Registration reads a store-backed hotkey again, which needs no tracking.
+    (definitions) => untrack(() => bindings.update(definitions)),
   )
 }
