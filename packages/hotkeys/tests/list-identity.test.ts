@@ -103,6 +103,16 @@ describe('control: a hotkey list that gains the same entry at the end', () => {
   })
 })
 
+describe('a hotkey object replaced while its key is held', () => {
+  it('does not fire again for an equal hotkey written differently', () => {
+    expect(replaceWhileHeld({ key: 'S', ctrl: false })).toBe(1)
+  })
+
+  it('control: does not fire again for the same fields', () => {
+    expect(replaceWhileHeld({ key: 'S' })).toBe(1)
+  })
+})
+
 /** Holds Mod+K, which toggles a panel that adds an entry. Returns the calls. */
 function holdModK(where: 'first' | 'last') {
   const bindings = createHotkeyBindings()
@@ -145,4 +155,21 @@ function addEntryDuringSequence(where: 'first' | 'last') {
   render(true)
   keydown({ key: 'i', target })
   return goToInbox.mock.calls.length
+}
+
+/** Holds S, replaces its hotkey object, then repeats S. Returns the calls. */
+function replaceWhileHeld(next: { key: 'S'; ctrl?: boolean }) {
+  const bindings = createHotkeyBindings()
+  const save = vi.fn()
+  const render = (hotkey: { key: 'S'; ctrl?: boolean }) =>
+    bindings.update([
+      { hotkey, callback: save, options: { requireReset: true } },
+    ])
+  render({ key: 'S' })
+
+  keydown({ key: 's', target })
+  expect(save).toHaveBeenCalledTimes(1)
+  render(next)
+  keydown({ key: 's', repeat: true, target })
+  return save.mock.calls.length
 }
