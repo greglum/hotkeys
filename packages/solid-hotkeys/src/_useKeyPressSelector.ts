@@ -44,8 +44,13 @@ export function useKeyPressSelector<TState, TSelected>(
         const update = () => listener(latest)
         return store.subscribe((state) => {
           latest = state
-          if (isNotifyingKeyPress()) schedule(update)
-          else update()
+          if (isNotifyingKeyPress()) {
+            schedule(update)
+          } else {
+            // This writes the newest state, so a queued update has nothing to add.
+            pending.delete(update)
+            update()
+          }
         })
       },
     },

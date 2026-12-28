@@ -162,6 +162,22 @@ it('should keep a trigger call inside an action in that action', async () => {
   expect([button.title, button.textContent]).toEqual(['0', 'unsaved'])
 })
 
+it('should update once when the callback registers a hotkey', async () => {
+  const onUpdate = vi.fn()
+  render(() => {
+    createHotkey('S', () => void getHotkeyManager().register('T', () => {}))
+    const registrations = createHotkeyRegistrations()
+    createEffect(() => registrations()[0]?.trigger, onUpdate)
+    return null
+  })
+  flush()
+  onUpdate.mockClear()
+
+  await press('s')
+
+  expect(onUpdate).toHaveBeenCalledOnce()
+})
+
 it('should not warn when a component dispatches a key', async () => {
   const warn = vi.spyOn(console, 'warn')
   const { container } = render(() => {
