@@ -1,0 +1,55 @@
+import { isNotifyingKeyPress } from '@tanstack/hotkeys/adapter'
+import { onFlush, onSettled } from 'solid-js'
+import { useSelector } from './_useSelector'
+import type { Accessor } from 'solid-js'
+import type { SelectableStore } from './_useSelector'
+
+/** Updates that wait to run together, so every reader shows a press at once. */
+const pending = new Set<() => void>()
+
+function runPending(): void {
+  for (const update of pending) {
+    pending.delete(update)
+    update()
+  }
+}
+
+function schedule(update: () => void): void {
+  if (!pending.size) {
+    // `onSettled` runs in a synchronous `flush()` but waits for an action.
+    // `onFlush` doesn't wait.
+    onSettled(runPending)
+    onFlush(runPending)
+  }
+  pending.add(update)
+}
+
+/**
+ * `useSelector` for a store that changes on a key press. Solid holds writes
+ * made together until an action among them ends, and the hotkey's callback may
+ * start one, so a press updates the selection apart from the callback's writes.
+ */
+export function useKeyPressSelector<TState, TSelected>(
+  store: SelectableStore<TState>,
+  selector: (state: TState) => TSelected,
+): Accessor<TSelected> {
+  return useSelector<TState, TSelected>(
+    {
+      get: store.get,
+      subscribe(listener) {
+        const update = () => listener(store.get())
+        const { unsubscribe } = store.subscribe(() => {
+          if (isNotifyingKeyPress()) schedule(update)
+          else update()
+        })
+        return {
+          unsubscribe() {
+            unsubscribe()
+            pending.delete(update)
+          },
+        }
+      },
+    },
+    selector,
+  )
+}

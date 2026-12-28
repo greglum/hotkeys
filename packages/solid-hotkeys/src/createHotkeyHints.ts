@@ -5,7 +5,7 @@ import {
   resolveMaybeGetter,
 } from '@tanstack/hotkeys/adapter'
 import { createMemo, createProjection, untrack } from 'solid-js'
-import { useSelector } from './_useSelector'
+import { useKeyPressSelector } from './_useKeyPressSelector'
 import { useDefaultHotkeysOptionsSource } from './defaultOptions'
 import type {
   HotkeyHintOptions,
@@ -39,15 +39,13 @@ export function createHotkeyHints(
       defaultOptions().hotkeyHint,
       resolveMaybeGetter(options),
     )
-  const registrations = useSelector(
+  const registrations = useKeyPressSelector(
     getHotkeyManager().registrations,
     (state) => state,
-    getHotkeyManager(),
   )
-  const state = useSelector(
+  const state = useKeyPressSelector(
     getHotkeyHintStore(untrack(getOptions).delay),
     (value) => value,
-    getHotkeyManager(),
   )
   // The same empty array while no hint shows, so it updates nothing.
   const visible = createMemo(() => {

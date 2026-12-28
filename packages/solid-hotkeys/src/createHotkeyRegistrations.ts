@@ -1,7 +1,7 @@
 import { getHotkeyManager } from '@tanstack/hotkeys'
 import { getHotkeyRegistrationViews } from '@tanstack/hotkeys/adapter'
 import { createProjection } from 'solid-js'
-import { useSelector } from './_useSelector'
+import { useKeyPressSelector } from './_useKeyPressSelector'
 import type { HotkeyRegistrationView } from '@tanstack/hotkeys'
 
 /**
@@ -23,10 +23,9 @@ import type { HotkeyRegistrationView } from '@tanstack/hotkeys'
  * ```
  */
 export function createHotkeyRegistrations(): () => Array<HotkeyRegistrationView> {
-  const views = useSelector(
+  const views = useKeyPressSelector(
     getHotkeyManager().registrations,
     getHotkeyRegistrationViews,
-    getHotkeyManager(),
   )
   // Views are rebuilt on every change. Reconciling them by id keeps each
   // registration's identity, so `<For>` rows update in place.

@@ -5,7 +5,7 @@ import {
   resolveMaybeGetter,
 } from '@tanstack/hotkeys/adapter'
 import { createMemo, untrack } from 'solid-js'
-import { useSelector } from './_useSelector'
+import { useKeyPressSelector } from './_useKeyPressSelector'
 import {
   useAppHotkeysStoreSource,
   useDefaultHotkeysOptionsSource,
@@ -61,15 +61,13 @@ export function createHotkeyHint(
       resolveMaybeGetter(options),
     )
   // Tracks registration, enabled, and scope changes.
-  const registrations = useSelector(
+  const registrations = useKeyPressSelector(
     getHotkeyManager().registrations,
     (state) => state,
-    getHotkeyManager(),
   )
-  const hints = useSelector(
+  const hints = useKeyPressSelector(
     getHotkeyHintStore(untrack(getOptions).delay),
     (state) => state,
-    getHotkeyManager(),
   )
   return createMemo(() => {
     appHotkeys.state()

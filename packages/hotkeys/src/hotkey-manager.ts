@@ -13,7 +13,7 @@ import { resolveMaybeGetter } from './_getter'
 import { isSequenceStep, keepsSequenceProgress } from './_keyboard-event'
 import { isAsciiLetter, keysEqual } from './_keys'
 import { listen } from './_listen'
-import { managerRef } from './_manager-ref'
+import { keyPressRef, managerRef } from './_manager-ref'
 import { matchKeyboardEvent } from './_match'
 import { isRecordingEvent, onRecordingStart } from './_recording-guard'
 import {
@@ -788,13 +788,6 @@ export class HotkeyManager {
    */
   readonly appHotkeys: Store<AppHotkeysStore | null> =
     createStore<AppHotkeysStore | null>(null)
-  /**
-   * Whether subscribers are being notified of a press, before its callbacks
-   * run. For adapters that must keep their update apart from the callback's.
-   *
-   * @hidden
-   */
-  pressing = false
   /** Active scopes. Subscribe to show which hotkeys are suspended. */
   readonly scopes: Store<HotkeyScopesState> = createStore<HotkeyScopesState>({
     active: [],
@@ -1130,17 +1123,13 @@ export class HotkeyManager {
   }
 
   /** Notifies subscribers after in-place updates such as counts and sequence progress. */
-  #notify(): void {
-    this.registrations.setState((prev) => new Map(prev))
-  }
-
-  /** Notifies subscribers of a press whose callbacks may still have to run. */
-  #notifyPress(): void {
-    this.pressing = true
+  #notify(keyPress = false): void {
+    const outer = keyPressRef.current
+    keyPressRef.current ||= keyPress
     try {
-      this.#notify()
+      this.registrations.setState((prev) => new Map(prev))
     } finally {
-      this.pressing = false
+      keyPressRef.current = outer
     }
   }
 
@@ -1808,7 +1797,7 @@ export class HotkeyManager {
       }
       // Firing notifies, so subscribers such as devtools see the latch set.
       // Notify on release too, so they see it cleared.
-      if (cleared) this.#notifyPress()
+      if (cleared) this.#notify(true)
     }
     if (
       !ids.length ||
@@ -1962,7 +1951,7 @@ export class HotkeyManager {
       registration.hasFired = true
       registration.activeMatch = press.identity
     }
-    this.#fire(registration, event)
+    this.#fire(registration, event, true)
   }
 
   /**
@@ -2148,7 +2137,7 @@ export class HotkeyManager {
       }
     }
 
-    if (changed && completed.length === 0) this.#notifyPress()
+    if (changed && completed.length === 0) this.#notify(true)
     // As for chords, the most recently activated scope handles the key.
     const bestRank = Math.max(
       ...completed.map((registration) =>
@@ -2268,7 +2257,11 @@ export class HotkeyManager {
   }
 
   /** Counts a trigger, notifies subscribers (such as devtools), and runs the callback. */
-  #fire(registration: HotkeyRegistration, event: KeyboardEvent): void {
+  #fire(
+    registration: HotkeyRegistration,
+    event: KeyboardEvent,
+    keyPress = false,
+  ): void {
     const context: HotkeyCallbackContext =
       registration.kind === 'chord'
         ? {
@@ -2286,7 +2279,7 @@ export class HotkeyManager {
 
     // A new Map keeps the same registration reference to preserve identity
     // for mutation-based fields like hasFired.
-    this.#notifyPress()
+    this.#notify(keyPress)
 
     const prevented: boolean = event.defaultPrevented
     try {
