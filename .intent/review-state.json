@@ -34485,15 +34485,15 @@
       ]
     },
     "source:packages/solid-hotkeys/src/_useKeyPressSelector.ts": {
-      "fingerprint": "1f21bd06372e9001516acb90224528ef336aedb35bd6d75516f339c466316475",
+      "fingerprint": "1680f5d7a4a52f20a2a3d19010ace7a6037128013160f4ceb2f3af790bce261c",
       "snapshot": {
-        "packages/solid-hotkeys/src/_useKeyPressSelector.ts": "c3c28e49d97392f6012207939f2d00fd74a5fba4718fea2ab27ce93cb6dcf080"
+        "packages/solid-hotkeys/src/_useKeyPressSelector.ts": "d83ddb1d2bd631b010cd41888345ede8929739c1598d7883423e5b9daf8f5a7e"
       },
-      "head": "767d56618ccbebc1c57d43efd45b3e5a7be7ef4a",
+      "head": "c403c405804d65a17cd40a317810366e70bdd58e",
       "outcome": "no-change",
       "reason": "Fixes update timing in four Solid hooks when a key press is about to run a hotkey callback, including notifications initiated by registrations subscribers during that press. The core package gains one root export for framework adapters, isNotifyingKeyPress, which the reference docs leave out. No option, hook signature or documented usage changes, so the guidance still applies. The two reference pages only have new line numbers.",
       "evidence": [
-        "Changed: packages/solid-hotkeys/src/_useKeyPressSelector.ts at 767d56618ccbebc1c57d43efd45b3e5a7be7ef4a"
+        "Changed: packages/solid-hotkeys/src/_useKeyPressSelector.ts at c403c405804d65a17cd40a317810366e70bdd58e"
       ]
     }
   }

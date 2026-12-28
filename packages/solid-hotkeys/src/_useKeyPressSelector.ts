@@ -47,7 +47,7 @@ export function useKeyPressSelector<TState, TSelected>(
           if (isNotifyingKeyPress()) {
             schedule(update)
           } else {
-            // This writes the newest state, so a queued update has nothing to add.
+            // A queued update would write the same state again.
             pending.delete(update)
             update()
           }
