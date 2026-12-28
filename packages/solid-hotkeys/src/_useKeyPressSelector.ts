@@ -27,9 +27,10 @@ function schedule(update: () => void): void {
 }
 
 /**
- * `useSelector` for a store that changes when a key press runs a hotkey. Solid holds writes
- * made together until an action among them ends, and the hotkey's callback may
- * start one, so a press updates the selection apart from the callback's writes.
+ * `useSelector` for a store that changes when a key press runs a hotkey. Solid
+ * holds writes made together until an action among them ends, and the hotkey's
+ * callback may start one, so a press updates the selection apart from the
+ * callback's writes.
  */
 export function useKeyPressSelector<TState, TSelected>(
   store: SelectableStore<TState>,
@@ -39,17 +40,13 @@ export function useKeyPressSelector<TState, TSelected>(
     {
       get: store.get,
       subscribe(listener) {
-        const update = () => listener(store.get())
-        const { unsubscribe } = store.subscribe(() => {
+        let latest: TState
+        const update = () => listener(latest)
+        return store.subscribe((state) => {
+          latest = state
           if (isNotifyingKeyPress()) schedule(update)
           else update()
         })
-        return {
-          unsubscribe() {
-            unsubscribe()
-            pending.delete(update)
-          },
-        }
       },
     },
     selector,

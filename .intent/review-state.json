@@ -34461,15 +34461,15 @@
       ]
     },
     "source:packages/solid-hotkeys/tests/running-action.test.tsx": {
-      "fingerprint": "452657de5756330ce70e663edafa8b815679dbb09bb1652d187bb180bebe260c",
+      "fingerprint": "b47a7115213827d9bab322b354163da81239db71a14cf67789668a47d16eb270",
       "snapshot": {
-        "packages/solid-hotkeys/tests/running-action.test.tsx": "f340c8a45e2a9eae239de6af7a927f5fe8b502c0515ee016cbf894c968b9de6c"
+        "packages/solid-hotkeys/tests/running-action.test.tsx": "5252cc29ad75a132857ec0582ed484afc7146cf9cc1ce9445384ba31fc836fe2"
       },
-      "head": "ae812a3b1a69463df430d2bf6bbf62ed64505f41",
+      "head": "26983cf436d0ad4ef1df7f3e51ef61e79a50a782",
       "outcome": "no-change",
       "reason": "Fixes update timing in four Solid hooks when a key press runs a hotkey's callback. The core package gains one root export for framework adapters, isNotifyingKeyPress, which the reference docs leave out. No option, hook signature or documented usage changes, so the guidance still applies. The two reference pages only have new line numbers.",
       "evidence": [
-        "Changed: packages/solid-hotkeys/tests/running-action.test.tsx at ae812a3b1a69463df430d2bf6bbf62ed64505f41"
+        "Changed: packages/solid-hotkeys/tests/running-action.test.tsx at 26983cf436d0ad4ef1df7f3e51ef61e79a50a782"
       ]
     },
     "source:packages/hotkeys/src/_manager-ref.ts": {
@@ -34485,15 +34485,15 @@
       ]
     },
     "source:packages/solid-hotkeys/src/_useKeyPressSelector.ts": {
-      "fingerprint": "1dcc52d84b51aa51c182e99ba315893c9815c878d9cb5f613d76eea1c98adc37",
+      "fingerprint": "a42f3c6a6a10b54d0a8630a1616d4c0673ba5b49a7719e7752a96f4f2fc847f9",
       "snapshot": {
-        "packages/solid-hotkeys/src/_useKeyPressSelector.ts": "9c5ea844a0048db8622847e740ea892b67f876fa9693152ffcaed632c7a7fb40"
+        "packages/solid-hotkeys/src/_useKeyPressSelector.ts": "2eb044417163de5f5134e602003409bfd6badffebac99cdbe7b71c652f33cf84"
       },
-      "head": "ae812a3b1a69463df430d2bf6bbf62ed64505f41",
+      "head": "26983cf436d0ad4ef1df7f3e51ef61e79a50a782",
       "outcome": "no-change",
       "reason": "Fixes update timing in four Solid hooks when a key press runs a hotkey's callback. The core package gains one root export for framework adapters, isNotifyingKeyPress, which the reference docs leave out. No option, hook signature or documented usage changes, so the guidance still applies. The two reference pages only have new line numbers.",
       "evidence": [
-        "Changed: packages/solid-hotkeys/src/_useKeyPressSelector.ts at ae812a3b1a69463df430d2bf6bbf62ed64505f41"
+        "Changed: packages/solid-hotkeys/src/_useKeyPressSelector.ts at 26983cf436d0ad4ef1df7f3e51ef61e79a50a782"
       ]
     }
   }

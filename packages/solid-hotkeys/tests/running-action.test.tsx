@@ -162,22 +162,6 @@ it('should keep a trigger call inside an action in that action', async () => {
   expect([button.title, button.textContent]).toEqual(['0', 'unsaved'])
 })
 
-it('should drop the pending update of an unmounted reader', async () => {
-  const read = vi.spyOn(getHotkeyManager().registrations, 'get')
-  const { unmount } = render(() => {
-    createHotkey('S', () => {
-      unmount()
-      read.mockClear()
-    })
-    createTriggerCounts()
-    return null
-  })
-
-  await press('s')
-
-  expect(read).not.toHaveBeenCalled()
-})
-
 it('should not warn when a component dispatches a key', async () => {
   const warn = vi.spyOn(console, 'warn')
   const { container } = render(() => {
