@@ -97,7 +97,7 @@
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "d8d6c46afa5abdd827d238ccc5eae92de27196cbdc023884845ffce3710d28b8",
+      "fingerprint": "934c84da952bd4422e5c64a47e6c89e5eca6b54cdb5effc39caccf1ae80cad0b",
       "snapshot": {
         "docs/framework/react/guides/choosing-valid-hotkeys.md": "a05befc4397937764aedf43fa0367f6970cfb2738538b828a01de5b4e696f83d",
         "docs/guides/inputs-and-browser-defaults.md": "693be54fe5957e78b04476f297e8a7c29dd174d622f139ab1efd4f454b52899c",
@@ -110,7 +110,7 @@
         "packages/hotkeys/skills/hotkeys-core/references/inputs-and-browser-defaults.md": "35a72d72f60e51e68063d125f900210e4aa026f26770cc5a7fd1759b25b837eb",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "c9e98d42a659cd6f4dbf85512ceae4899b93ed9b1922143663d8cfe00fdf593d",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
-        "packages/hotkeys/src/hotkey-manager.ts": "3ccceec55e1c0e38aa3355ba0619e607b4ea7e0f4f4c1f7bb6072edb118a7a7d",
+        "packages/hotkeys/src/hotkey-manager.ts": "17d80d56c548ae666128a56be29156d10ac7a272eaa946fbc2f85943d4f6994c",
         "packages/hotkeys/src/match.ts": "fa6e6309579cd5a793ecb7e1a3b819d00fdcb68a173b7739af7e662a161a626e",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "222442d7c752fe2d026070af521367cdd040c5379db5776a8c6ec4fd90f04f1b",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
@@ -122,11 +122,11 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "f911ad74567511bb45696492320cc422f85d35ad58dd61c8b6a85339cd1f17e2",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "e9368b10bd6ae1e4833e33456c79b81a305588d0c5f4f749c1ebfab1c05563e1"
       },
-      "head": "5cf7a8186cc65b776fd162ba8ce400c5a7cca193",
+      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
       "outcome": "no-change",
-      "reason": "Internal bundle size refactor of the core package. The public API, generated public types and runtime behavior are unchanged (81,231 compared outputs match), so the guidance still applies. New tests cover existing behavior.",
+      "reason": "Internal timing fix for the Solid adapter. The core manager marks notifications sent for a press with a member hidden from the reference docs, and Solid hooks write those updates apart from the hotkey callback. No public API, option or documented usage changes, so the guidance still applies. The reference docs only have new line numbers.",
       "evidence": [
-        "Changed: packages/hotkeys/src/hotkey-manager.ts, packages/hotkeys/src/match.ts at 5cf7a8186cc65b776fd162ba8ce400c5a7cca193"
+        "Changed: packages/hotkeys/src/hotkey-manager.ts at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
@@ -286,7 +286,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "5ee867ebc02c24e75d1f3da1a6ae0abd131a99773d34848905ab29361066e4d3",
+      "fingerprint": "e62cb3bab66b05c28d9c978d2624af34282c6d4cff7de7559be7eb0143220d73",
       "snapshot": {
         "_artifacts/domain_map.yaml": "855419387c5f7f9285b8a511d0f7b2df254433cdb5bb8b2cb71ea4bc3dc28d0b",
         "_artifacts/skill_spec.md": "9079bf3bdf06ac2f0d65d6c088605800f46dfd79983cbf3b2cae06f27d0ebad1",
@@ -358,7 +358,7 @@
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
         "packages/hotkeys/src/app-hotkeys.ts": "e0906e04ab669cdc4b4f5c21414bc8e5c21a891c87fae06383f0f475b9745814",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
-        "packages/hotkeys/src/hotkey-manager.ts": "3ccceec55e1c0e38aa3355ba0619e607b4ea7e0f4f4c1f7bb6072edb118a7a7d",
+        "packages/hotkeys/src/hotkey-manager.ts": "17d80d56c548ae666128a56be29156d10ac7a272eaa946fbc2f85943d4f6994c",
         "packages/hotkeys/src/hotkey-recorder.ts": "707e410a120550e528049752e1ccee285946a296662eefbba74ba81ee83d0a9b",
         "packages/hotkeys/src/match.ts": "fa6e6309579cd5a793ecb7e1a3b819d00fdcb68a173b7739af7e662a161a626e",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "cfa519281b4d53447625727988415e27216f5d429b4e2a2b236671fb22ea97bd",
@@ -426,11 +426,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
         "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "5cf7a8186cc65b776fd162ba8ce400c5a7cca193",
+      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
       "outcome": "no-change",
-      "reason": "Internal bundle size refactor of the core package. The public API, generated public types and runtime behavior are unchanged (81,231 compared outputs match), so the guidance still applies. New tests cover existing behavior.",
+      "reason": "Internal timing fix for the Solid adapter. The core manager marks notifications sent for a press with a member hidden from the reference docs, and Solid hooks write those updates apart from the hotkey callback. No public API, option or documented usage changes, so the guidance still applies. The reference docs only have new line numbers.",
       "evidence": [
-        "Changed: packages/hotkeys/src/app-hotkeys.ts, packages/hotkeys/src/hotkey-manager.ts, packages/hotkeys/src/hotkey-recorder.ts, packages/hotkeys/src/match.ts at 5cf7a8186cc65b776fd162ba8ce400c5a7cca193"
+        "Changed: packages/hotkeys/src/hotkey-manager.ts at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -710,27 +710,27 @@
       ]
     },
     "source:docs/reference/classes/HotkeyManager.md": {
-      "fingerprint": "b46a6499464fc72dea51fb1ffd92827cde039ffebabae1cfc0cb2521508252ec",
+      "fingerprint": "ab8f6164a9ed8fad6c549e2b922153d249baecf55079be401ad072c4b8596dd9",
       "snapshot": {
-        "docs/reference/classes/HotkeyManager.md": "0990308086dbb6fd3d3792bb46e0eeb3188fd1e8cad894ee53bf6e1efffdc629"
+        "docs/reference/classes/HotkeyManager.md": "0410391fe498e91ce7ef4b4eb1bd143bdf8fb94d632040d911cf66c3b8588bc0"
       },
-      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
+      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
       "outcome": "no-change",
-      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
+      "reason": "Internal timing fix for the Solid adapter. The core manager marks notifications sent for a press with a member hidden from the reference docs, and Solid hooks write those updates apart from the hotkey callback. No public API, option or documented usage changes, so the guidance still applies. The reference docs only have new line numbers.",
       "evidence": [
-        "Changed: docs/reference/classes/HotkeyManager.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
+        "Changed: docs/reference/classes/HotkeyManager.md at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
       ]
     },
     "source:docs/reference/functions/getHotkeyManager.md": {
-      "fingerprint": "b593102deb7cbde50fbdaacedc6429218d745148f2b2422150b1fa1890687402",
+      "fingerprint": "8554a6599efc66de5c39d908db7b751ce09b5649acd1c8a84f54a8266f06da08",
       "snapshot": {
-        "docs/reference/functions/getHotkeyManager.md": "e2dfef2dd9a1dd78419465b84d353f8c1f9ca4570be3746bed2a38c7ce5645c0"
+        "docs/reference/functions/getHotkeyManager.md": "8dc99643795cf7daf391a9a38cf58a23c4cf38717f170f06aedcd25f119e2b11"
       },
-      "head": "5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc",
+      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
       "outcome": "no-change",
-      "reason": "Generated reference docs changed only the line numbers in their source links; the skills don't cite them.",
+      "reason": "Internal timing fix for the Solid adapter. The core manager marks notifications sent for a press with a member hidden from the reference docs, and Solid hooks write those updates apart from the hotkey callback. No public API, option or documented usage changes, so the guidance still applies. The reference docs only have new line numbers.",
       "evidence": [
-        "Changed: docs/reference/functions/getHotkeyManager.md at 5e96d4f0c5ad4e57bcd85405ae0b4bcbe80535cc"
+        "Changed: docs/reference/functions/getHotkeyManager.md at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
       ]
     },
     "source:examples/alpine/kitchen-sink/index.html": {
@@ -1144,16 +1144,15 @@
       ]
     },
     "source:packages/solid-hotkeys/src/createHotkeyHint.ts": {
-      "fingerprint": "8177bf75270c73d6d8ea7bc8f8d3fc762fb30fbeaeb3af0279cf4f561636eff9",
+      "fingerprint": "049f78f398a9cdfefb8d4b0ef2bc6e4ceae073e681134323667dc3c319712a1a",
       "snapshot": {
-        "packages/solid-hotkeys/src/createHotkeyHint.ts": "0f22a43b5b05489360bdaf4a936c4ed1538c3861e8f94d797724a25ef115b461"
+        "packages/solid-hotkeys/src/createHotkeyHint.ts": "89b68739f43453f09f225573f67b216bd287370bf051f3721a4f4e32779e1d0b"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
+      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
       "outcome": "no-change",
-      "reason": "Covered by the hint and single-character shortcut sections of the core display reference and the API lists in the adapter skills.",
+      "reason": "Internal timing fix for the Solid adapter. The core manager marks notifications sent for a press with a member hidden from the reference docs, and Solid hooks write those updates apart from the hotkey callback. No public API, option or documented usage changes, so the guidance still applies. The reference docs only have new line numbers.",
       "evidence": [
-        "packages/solid-hotkeys/src/createHotkeyHint.ts",
-        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md"
+        "Changed: packages/solid-hotkeys/src/createHotkeyHint.ts at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
       ]
     },
     "source:packages/solid-hotkeys/tests/createHotkeyHint.test.tsx": {
@@ -6272,14 +6271,16 @@
       ]
     },
     "source:packages/solid-hotkeys/src/_useSelector.ts": {
-      "fingerprint": "6ec98df45d606b44c19cb0c8a6002b5e8e4f5ca6fae3767b5078b9e12207d5d2",
+      "fingerprint": "0571b66b4fc0e44a122116925bd9c956eb8e55363a7dabed2f50a0a129bc2123",
       "snapshot": {
-        "packages/solid-hotkeys/src/_useSelector.ts": "638eb74a647f33432a99abcd2d3fad8b4ada4cbcbab7ec7921b4ce0db3587141"
+        "packages/solid-hotkeys/src/_useSelector.ts": "629695c528fe4deae7c9f2c7271d1bf23cef793b42f8e8e37e64d3ad5e033838"
       },
-      "head": "56348ac9b038be0fd612a8d895f49db991466190",
+      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
       "outcome": "no-change",
-      "reason": "Solid 2 port of this file (imports, effects, attributes, versions), a formatting change, or a regenerated reference page. The solid-hotkeys skill covers the guidance change.",
-      "evidence": ["packages/solid-hotkeys/skills/solid-hotkeys/SKILL.md"]
+      "reason": "Internal timing fix for the Solid adapter. The core manager marks notifications sent for a press with a member hidden from the reference docs, and Solid hooks write those updates apart from the hotkey callback. No public API, option or documented usage changes, so the guidance still applies. The reference docs only have new line numbers.",
+      "evidence": [
+        "Changed: packages/solid-hotkeys/src/_useSelector.ts at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
+      ]
     },
     "source:packages/solid-hotkeys/src/createHeldKeyCodes.ts": {
       "fingerprint": "5cf491eadd116ed2e9fe3d1b3141ab0044719cc91fe904a1220a1f6b1e854329",
@@ -6320,19 +6321,15 @@
       "evidence": ["Core 2,001 tests, adapter suites, e2e"]
     },
     "source:packages/solid-hotkeys/src/createHotkeyRegistrations.ts": {
-      "fingerprint": "0e1530d274962da73214026a2e55a6164ce8b85fcbf8476fda55d0f8e41d7c07",
+      "fingerprint": "3faf549916734f8bf566c07048aeaa30bd5ece73713af055d26751038af4f97a",
       "snapshot": {
-        "packages/solid-hotkeys/src/createHotkeyRegistrations.ts": "29453fb754da24ecac98863dde7e6c0fd111d496a4b999cec5c138d7f7858841"
+        "packages/solid-hotkeys/src/createHotkeyRegistrations.ts": "02db0f918676afa05ed205f88fec5b011bc25e900ffae3493e33125ff9d8bc13"
       },
-      "head": "730db95c44d5d4c6f0d061ea48542a4c17a24835",
+      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
       "outcome": "no-change",
-      "reason": "The API comments clarify object key order, held codes or registration snapshots. The task guidance relies on none of the narrower guarantees and points to the declarations.",
+      "reason": "Internal timing fix for the Solid adapter. The core manager marks notifications sent for a press with a member hidden from the reference docs, and Solid hooks write those updates apart from the hotkey callback. No public API, option or documented usage changes, so the guidance still applies. The reference docs only have new line numbers.",
       "evidence": [
-        "packages/solid-hotkeys/src/createHotkeyRegistrations.ts",
-        "packages/hotkeys/src/app-hotkeys.ts",
-        "packages/hotkeys/src/key-state-tracker.ts",
-        "packages/hotkeys/src/hotkey-manager.ts",
-        "Regenerated API docs and checked catalog, key tracker and Escape behavior in 148 tests."
+        "Changed: packages/solid-hotkeys/src/createHotkeyRegistrations.ts at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
       ]
     },
     "source:packages/solid-hotkeys/src/createKeyHold.ts": {
@@ -33995,16 +33992,15 @@
       ]
     },
     "source:packages/solid-hotkeys/src/createHotkeyHints.ts": {
-      "fingerprint": "51e013c19d179b9be2b68d780f6a67dc0af85b48739861237e5801bcb4f49863",
+      "fingerprint": "1cbc39b1b99ae3ca706f93c40214467c7196d65ab5f9bb41a985a05030e1a9c3",
       "snapshot": {
-        "packages/solid-hotkeys/src/createHotkeyHints.ts": "df13992333f909fb46a76287a9f02f384b16649dfb44efb0f185e4641208a538"
+        "packages/solid-hotkeys/src/createHotkeyHints.ts": "f76361f24c73f36b2328afe15f576d671f1840c304509fbfd214b02cf8b0a4a8"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
+      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
       "outcome": "no-change",
-      "reason": "Covered by the hint and single-character shortcut sections of the core display reference and the API lists in the adapter skills.",
+      "reason": "Internal timing fix for the Solid adapter. The core manager marks notifications sent for a press with a member hidden from the reference docs, and Solid hooks write those updates apart from the hotkey callback. No public API, option or documented usage changes, so the guidance still applies. The reference docs only have new line numbers.",
       "evidence": [
-        "packages/solid-hotkeys/src/createHotkeyHints.ts",
-        "packages/hotkeys/skills/hotkeys-core/references/display-and-accessibility.md"
+        "Changed: packages/solid-hotkeys/src/createHotkeyHints.ts at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
       ]
     },
     "source:packages/solid-hotkeys/src/createSuspendCharacterKeys.ts": {
@@ -34464,6 +34460,18 @@
       "reason": "Dependency upgrade: version bumps, formatter-only Svelte and Astro edits, test updates for fast-check 5, an internal devtools type cast, a lint override, and the Analog 3 example config. No public hotkeys API or documented behavior changed, so skills and planning records stay accurate.",
       "evidence": [
         "Changed: packages/svelte-hotkeys/tests/ReactiveOptions.svelte at 406dba96f729d0d8b4f022aa90de7b707228425c"
+      ]
+    },
+    "source:packages/solid-hotkeys/tests/running-action.test.tsx": {
+      "fingerprint": "bf556d21e8b16eddc1c17ca92bb351359f8b93b47a0e77afb878e0ed726f6fde",
+      "snapshot": {
+        "packages/solid-hotkeys/tests/running-action.test.tsx": "611889b4c3cf20fbf09f2893eda1f88e6c9960c230a691282f015bf14de1e4a1"
+      },
+      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
+      "outcome": "no-change",
+      "reason": "Internal timing fix for the Solid adapter. The core manager marks notifications sent for a press with a member hidden from the reference docs, and Solid hooks write those updates apart from the hotkey callback. No public API, option or documented usage changes, so the guidance still applies. The reference docs only have new line numbers.",
+      "evidence": [
+        "Changed: packages/solid-hotkeys/tests/running-action.test.tsx at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
       ]
     }
   }

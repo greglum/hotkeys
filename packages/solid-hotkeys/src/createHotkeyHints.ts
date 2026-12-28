@@ -42,10 +42,12 @@ export function createHotkeyHints(
   const registrations = useSelector(
     getHotkeyManager().registrations,
     (state) => state,
+    getHotkeyManager(),
   )
   const state = useSelector(
     getHotkeyHintStore(untrack(getOptions).delay),
     (value) => value,
+    getHotkeyManager(),
   )
   // The same empty array while no hint shows, so it updates nothing.
   const visible = createMemo(() => {

@@ -26,6 +26,7 @@ export function createHotkeyRegistrations(): () => Array<HotkeyRegistrationView>
   const views = useSelector(
     getHotkeyManager().registrations,
     getHotkeyRegistrationViews,
+    getHotkeyManager(),
   )
   // Views are rebuilt on every change. Reconciling them by id keeps each
   // registration's identity, so `<For>` rows update in place.

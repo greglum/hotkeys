@@ -28,7 +28,7 @@ devtools can list declared hotkeys that are not registered.
 readonly characterKeySetting: HotkeySetting<boolean>;
 ```
 
-Defined in: [hotkey-manager.ts:800](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L800)
+Defined in: [hotkey-manager.ts:807](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L807)
 
 The setting behind `setSuspendCharacterKeys`, for framework adapters and providers.
 
@@ -69,7 +69,7 @@ for (const [id, reg] of manager.registrations.state) {
 readonly scopes: Store<HotkeyScopesState>;
 ```
 
-Defined in: [hotkey-manager.ts:792](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L792)
+Defined in: [hotkey-manager.ts:799](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L799)
 
 Active scopes. Subscribe to show which hotkeys are suspended.
 
@@ -81,7 +81,7 @@ Active scopes. Subscribe to show which hotkeys are suspended.
 activateScope(scope, options?): () => void;
 ```
 
-Defined in: [hotkey-manager.ts:927](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L927)
+Defined in: [hotkey-manager.ts:934](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L934)
 
 Activates a scope until the returned function is called. Activations are
 counted, so a scope stays active until every activation is released.
@@ -125,7 +125,7 @@ manager.activateScope('dialog', { exclusive: { allow: ['global'] } })
 destroy(): void;
 ```
 
-Defined in: [hotkey-manager.ts:2428](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2428)
+Defined in: [hotkey-manager.ts:2445](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2445)
 
 Destroys the manager and removes all listeners.
 
@@ -141,7 +141,7 @@ Destroys the manager and removes all listeners.
 getRegistrationCount(): number;
 ```
 
-Defined in: [hotkey-manager.ts:2363](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2363)
+Defined in: [hotkey-manager.ts:2380](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2380)
 
 Gets the number of registered hotkeys, chords and sequences.
 
@@ -157,7 +157,7 @@ Gets the number of registered hotkeys, chords and sequences.
 hasActiveRegistration(hotkey, ofAppHotkey?): boolean;
 ```
 
-Defined in: [hotkey-manager.ts:2400](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2400)
+Defined in: [hotkey-manager.ts:2417](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2417)
 
 Checks whether a hotkey can fire now: at least one registration is
 enabled, in an active scope, and listening where key presses go. A
@@ -198,7 +198,7 @@ True if a registration that can fire exists
 isRegistered(hotkey, target?): boolean;
 ```
 
-Defined in: [hotkey-manager.ts:2375](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2375)
+Defined in: [hotkey-manager.ts:2392](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2392)
 
 Checks if a specific hotkey is registered.
 
@@ -231,7 +231,7 @@ True if a matching registration exists
 isScopeActive(scope?): boolean;
 ```
 
-Defined in: [hotkey-manager.ts:965](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L965)
+Defined in: [hotkey-manager.ts:972](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L972)
 
 Whether hotkeys in a scope can fire: the scope is `'global'` or
 activated, and either no scope is exclusive or this scope is the
@@ -259,7 +259,7 @@ register<T>(
 ): HotkeyRegistrationHandle<IfTypeParameter<T, HotkeyOptions, HotkeyOptionsFor<T>>>;
 ```
 
-Defined in: [hotkey-manager.ts:1160](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L1160)
+Defined in: [hotkey-manager.ts:1177](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L1177)
 
 Registers a hotkey handler and returns a handle for updating the registration.
 
@@ -326,7 +326,7 @@ handle.unregister()
 resetSequenceProgress(): void;
 ```
 
-Defined in: [hotkey-manager.ts:2342](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2342)
+Defined in: [hotkey-manager.ts:2359](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2359)
 
 Resets the progress of every in-progress sequence.
 
@@ -342,7 +342,7 @@ Resets the progress of every in-progress sequence.
 setSuspendCharacterKeys(suspended): void;
 ```
 
-Defined in: [hotkey-manager.ts:992](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L992)
+Defined in: [hotkey-manager.ts:999](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L999)
 
 Suspends or resumes document-level character key shortcuts, so apps can
 let users turn off single-key shortcuts for WCAG 2.1.4 (Character Key
@@ -384,7 +384,7 @@ manager.setSuspendCharacterKeys(false)
 trigger(id, event?): boolean;
 ```
 
-Defined in: [hotkey-manager.ts:2330](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2330)
+Defined in: [hotkey-manager.ts:2347](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L2347)
 
 Runs a registration's callback without a key press, as for a command
 palette entry or a devtools button. The callback gets the same context as
@@ -429,7 +429,7 @@ Whether the callback ran: false when the id isn't registered or
 static getInstance(): HotkeyManager;
 ```
 
-Defined in: [hotkey-manager.ts:895](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L895)
+Defined in: [hotkey-manager.ts:902](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L902)
 
 Gets the singleton instance of HotkeyManager.
 
@@ -445,7 +445,7 @@ Gets the singleton instance of HotkeyManager.
 static resetInstance(): void;
 ```
 
-Defined in: [hotkey-manager.ts:902](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L902)
+Defined in: [hotkey-manager.ts:909](https://github.com/TanStack/hotkeys/blob/main/packages/hotkeys/src/hotkey-manager.ts#L909)
 
 Resets the singleton instance. Useful for testing.
 

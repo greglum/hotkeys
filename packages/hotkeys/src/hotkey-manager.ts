@@ -788,6 +788,13 @@ export class HotkeyManager {
    */
   readonly appHotkeys: Store<AppHotkeysStore | null> =
     createStore<AppHotkeysStore | null>(null)
+  /**
+   * Whether subscribers are being notified of a press, before its callbacks
+   * run. For adapters that must keep their update apart from the callback's.
+   *
+   * @hidden
+   */
+  pressing = false
   /** Active scopes. Subscribe to show which hotkeys are suspended. */
   readonly scopes: Store<HotkeyScopesState> = createStore<HotkeyScopesState>({
     active: [],
@@ -1125,6 +1132,16 @@ export class HotkeyManager {
   /** Notifies subscribers after in-place updates such as counts and sequence progress. */
   #notify(): void {
     this.registrations.setState((prev) => new Map(prev))
+  }
+
+  /** Notifies subscribers of a press whose callbacks may still have to run. */
+  #notifyPress(): void {
+    this.pressing = true
+    try {
+      this.#notify()
+    } finally {
+      this.pressing = false
+    }
   }
 
   /**
@@ -1791,7 +1808,7 @@ export class HotkeyManager {
       }
       // Firing notifies, so subscribers such as devtools see the latch set.
       // Notify on release too, so they see it cleared.
-      if (cleared) this.#notify()
+      if (cleared) this.#notifyPress()
     }
     if (
       !ids.length ||
@@ -2131,7 +2148,7 @@ export class HotkeyManager {
       }
     }
 
-    if (changed && completed.length === 0) this.#notify()
+    if (changed && completed.length === 0) this.#notifyPress()
     // As for chords, the most recently activated scope handles the key.
     const bestRank = Math.max(
       ...completed.map((registration) =>
@@ -2269,7 +2286,7 @@ export class HotkeyManager {
 
     // A new Map keeps the same registration reference to preserve identity
     // for mutation-based fields like hasFired.
-    this.#notify()
+    this.#notifyPress()
 
     const prevented: boolean = event.defaultPrevented
     try {

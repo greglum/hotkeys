@@ -64,10 +64,12 @@ export function createHotkeyHint(
   const registrations = useSelector(
     getHotkeyManager().registrations,
     (state) => state,
+    getHotkeyManager(),
   )
   const hints = useSelector(
     getHotkeyHintStore(untrack(getOptions).delay),
     (state) => state,
+    getHotkeyManager(),
   )
   return createMemo(() => {
     appHotkeys.state()
