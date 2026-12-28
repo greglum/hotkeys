@@ -97,7 +97,7 @@
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
-      "fingerprint": "96f30f0ddb62360cd66b6cf41f7fae177bedbb1f6661ac58d8fd3886a851793b",
+      "fingerprint": "0392018bf0635742e5fac0f2ce1c831444e0537439bf0dee69c06fba064557e7",
       "snapshot": {
         "docs/framework/react/guides/choosing-valid-hotkeys.md": "a05befc4397937764aedf43fa0367f6970cfb2738538b828a01de5b4e696f83d",
         "docs/guides/inputs-and-browser-defaults.md": "693be54fe5957e78b04476f297e8a7c29dd174d622f139ab1efd4f454b52899c",
@@ -110,7 +110,7 @@
         "packages/hotkeys/skills/hotkeys-core/references/inputs-and-browser-defaults.md": "35a72d72f60e51e68063d125f900210e4aa026f26770cc5a7fd1759b25b837eb",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "c9e98d42a659cd6f4dbf85512ceae4899b93ed9b1922143663d8cfe00fdf593d",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
-        "packages/hotkeys/src/hotkey-manager.ts": "1eade2a9fbf8c9b70b7efbaf0ea1d11ff22c0f8adca99355b9d5048be588cd3c",
+        "packages/hotkeys/src/hotkey-manager.ts": "6707defb1bf973407974fa97ef99269ebcf901dd54f207c355daa3b7ca45bc84",
         "packages/hotkeys/src/match.ts": "fa6e6309579cd5a793ecb7e1a3b819d00fdcb68a173b7739af7e662a161a626e",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/editor-shortcuts.test.tsx": "222442d7c752fe2d026070af521367cdd040c5379db5776a8c6ec4fd90f04f1b",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/fixture.tsx": "613a833bb6412b600925deb4009d16cfbfe7afa9a5dc0b82d1a39b8da8c0230b",
@@ -122,11 +122,11 @@
         "packages/react-hotkeys/tests/skills/editor-shortcuts/solution.tsx": "f911ad74567511bb45696492320cc422f85d35ad58dd61c8b6a85339cd1f17e2",
         "packages/react-hotkeys/tests/skills/editor-shortcuts/task.md": "e9368b10bd6ae1e4833e33456c79b81a305588d0c5f4f749c1ebfab1c05563e1"
       },
-      "head": "9b5018e4283cf0f62d5da3caa4ed38d662fa8f62",
+      "head": "ae812a3b1a69463df430d2bf6bbf62ed64505f41",
       "outcome": "no-change",
-      "reason": "Fixes the update timing of four Solid hooks during a key press. The core package gains one export for framework adapters, isNotifyingKeyPress, which the reference docs leave out. No option, hook signature or documented usage changes, so the guidance still applies. The two reference pages only have new line numbers.",
+      "reason": "Fixes update timing in four Solid hooks when a key press runs a hotkey's callback. The core package gains one root export for framework adapters, isNotifyingKeyPress, which the reference docs leave out. No option, hook signature or documented usage changes, so the guidance still applies. The two reference pages only have new line numbers.",
       "evidence": [
-        "Changed: packages/hotkeys/src/hotkey-manager.ts at 9b5018e4283cf0f62d5da3caa4ed38d662fa8f62"
+        "Changed: packages/hotkeys/src/hotkey-manager.ts at ae812a3b1a69463df430d2bf6bbf62ed64505f41"
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
@@ -286,7 +286,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e71af9085639a25b29d152432b7115af1a9ee5a0e0c4b1e518db06367b30ec71",
+      "fingerprint": "d3a4fc18f7bea37b2776fb01f7b6fa0a73ecc7d0c3aaf18822a1edc2c1d0b212",
       "snapshot": {
         "_artifacts/domain_map.yaml": "855419387c5f7f9285b8a511d0f7b2df254433cdb5bb8b2cb71ea4bc3dc28d0b",
         "_artifacts/skill_spec.md": "9079bf3bdf06ac2f0d65d6c088605800f46dfd79983cbf3b2cae06f27d0ebad1",
@@ -358,7 +358,7 @@
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
         "packages/hotkeys/src/app-hotkeys.ts": "e0906e04ab669cdc4b4f5c21414bc8e5c21a891c87fae06383f0f475b9745814",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
-        "packages/hotkeys/src/hotkey-manager.ts": "1eade2a9fbf8c9b70b7efbaf0ea1d11ff22c0f8adca99355b9d5048be588cd3c",
+        "packages/hotkeys/src/hotkey-manager.ts": "6707defb1bf973407974fa97ef99269ebcf901dd54f207c355daa3b7ca45bc84",
         "packages/hotkeys/src/hotkey-recorder.ts": "707e410a120550e528049752e1ccee285946a296662eefbba74ba81ee83d0a9b",
         "packages/hotkeys/src/match.ts": "fa6e6309579cd5a793ecb7e1a3b819d00fdcb68a173b7739af7e662a161a626e",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "cfa519281b4d53447625727988415e27216f5d429b4e2a2b236671fb22ea97bd",
@@ -426,11 +426,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
         "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "9b5018e4283cf0f62d5da3caa4ed38d662fa8f62",
+      "head": "ae812a3b1a69463df430d2bf6bbf62ed64505f41",
       "outcome": "no-change",
-      "reason": "Fixes the update timing of four Solid hooks during a key press. The core package gains one export for framework adapters, isNotifyingKeyPress, which the reference docs leave out. No option, hook signature or documented usage changes, so the guidance still applies. The two reference pages only have new line numbers.",
+      "reason": "Fixes update timing in four Solid hooks when a key press runs a hotkey's callback. The core package gains one root export for framework adapters, isNotifyingKeyPress, which the reference docs leave out. No option, hook signature or documented usage changes, so the guidance still applies. The two reference pages only have new line numbers.",
       "evidence": [
-        "Changed: packages/hotkeys/src/hotkey-manager.ts at 9b5018e4283cf0f62d5da3caa4ed38d662fa8f62"
+        "Changed: packages/hotkeys/src/hotkey-manager.ts at ae812a3b1a69463df430d2bf6bbf62ed64505f41"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -5926,15 +5926,15 @@
       ]
     },
     "source:packages/hotkeys/src/adapter.ts": {
-      "fingerprint": "9371575175bb1fd9722536fd53c6feac7f06c77eded22189bf5cc6fd8b8bc3bd",
+      "fingerprint": "9d3fe5fe8ca27d4856663203a7de094856df9359fbba7b02fad48f64d7d397d7",
       "snapshot": {
-        "packages/hotkeys/src/adapter.ts": "9b1fc0f03913066dddfab9f2423dd25c273eb8ba8cd987dbde9e79a063a220f6"
+        "packages/hotkeys/src/adapter.ts": "ce6902531fb80eee666248b34683c40549dbb1718bc6fdfc6589dd843109eff3"
       },
-      "head": "9b5018e4283cf0f62d5da3caa4ed38d662fa8f62",
+      "head": "ae812a3b1a69463df430d2bf6bbf62ed64505f41",
       "outcome": "no-change",
-      "reason": "Fixes the update timing of four Solid hooks during a key press. The core package gains one export for framework adapters, isNotifyingKeyPress, which the reference docs leave out. No option, hook signature or documented usage changes, so the guidance still applies. The two reference pages only have new line numbers.",
+      "reason": "Fixes update timing in four Solid hooks when a key press runs a hotkey's callback. The core package gains one root export for framework adapters, isNotifyingKeyPress, which the reference docs leave out. No option, hook signature or documented usage changes, so the guidance still applies. The two reference pages only have new line numbers.",
       "evidence": [
-        "Changed: packages/hotkeys/src/adapter.ts at 9b5018e4283cf0f62d5da3caa4ed38d662fa8f62"
+        "Changed: packages/hotkeys/src/adapter.ts at ae812a3b1a69463df430d2bf6bbf62ed64505f41"
       ]
     },
     "source:packages/hotkeys/src/key-state-tracker.ts": {
@@ -8383,15 +8383,15 @@
       ]
     },
     "source:packages/hotkeys/src/index.ts": {
-      "fingerprint": "e2833e8c325febf16c527d3d0d5d4ca3abdb2c138ef68fb4c6cc6cb2d1762394",
+      "fingerprint": "672357581d9a8bbf66b69dc64f32a8b238e7702a4217e3578d4f6f08ed1d296a",
       "snapshot": {
-        "packages/hotkeys/src/index.ts": "8c2b854ed955be467ca9249dc01c192973be8fd89c58f61a9523472121f740f4"
+        "packages/hotkeys/src/index.ts": "4c2153ab51baab42e8c33bf3a6916ca37ba19d57ce4412e7b761180cf085ae71"
       },
-      "head": "9b5018e4283cf0f62d5da3caa4ed38d662fa8f62",
+      "head": "ae812a3b1a69463df430d2bf6bbf62ed64505f41",
       "outcome": "no-change",
-      "reason": "Fixes the update timing of four Solid hooks during a key press. The core package gains one export for framework adapters, isNotifyingKeyPress, which the reference docs leave out. No option, hook signature or documented usage changes, so the guidance still applies. The two reference pages only have new line numbers.",
+      "reason": "Fixes update timing in four Solid hooks when a key press runs a hotkey's callback. The core package gains one root export for framework adapters, isNotifyingKeyPress, which the reference docs leave out. No option, hook signature or documented usage changes, so the guidance still applies. The two reference pages only have new line numbers.",
       "evidence": [
-        "Changed: packages/hotkeys/src/index.ts at 9b5018e4283cf0f62d5da3caa4ed38d662fa8f62"
+        "Changed: packages/hotkeys/src/index.ts at ae812a3b1a69463df430d2bf6bbf62ed64505f41"
       ]
     },
     "source:packages/hotkeys/vitest.config.ts": {
@@ -34461,39 +34461,39 @@
       ]
     },
     "source:packages/solid-hotkeys/tests/running-action.test.tsx": {
-      "fingerprint": "f4c9372e8905ba2224b5ab87bdb37d85029c1381a6b24a848d02335351d21e81",
+      "fingerprint": "452657de5756330ce70e663edafa8b815679dbb09bb1652d187bb180bebe260c",
       "snapshot": {
-        "packages/solid-hotkeys/tests/running-action.test.tsx": "54dc33c86c7c77f6bab139acb3a50f34dd1f87b534242c10512eb17367a0a826"
+        "packages/solid-hotkeys/tests/running-action.test.tsx": "f340c8a45e2a9eae239de6af7a927f5fe8b502c0515ee016cbf894c968b9de6c"
       },
-      "head": "9b5018e4283cf0f62d5da3caa4ed38d662fa8f62",
+      "head": "ae812a3b1a69463df430d2bf6bbf62ed64505f41",
       "outcome": "no-change",
-      "reason": "Fixes the update timing of four Solid hooks during a key press. The core package gains one export for framework adapters, isNotifyingKeyPress, which the reference docs leave out. No option, hook signature or documented usage changes, so the guidance still applies. The two reference pages only have new line numbers.",
+      "reason": "Fixes update timing in four Solid hooks when a key press runs a hotkey's callback. The core package gains one root export for framework adapters, isNotifyingKeyPress, which the reference docs leave out. No option, hook signature or documented usage changes, so the guidance still applies. The two reference pages only have new line numbers.",
       "evidence": [
-        "Changed: packages/solid-hotkeys/tests/running-action.test.tsx at 9b5018e4283cf0f62d5da3caa4ed38d662fa8f62"
+        "Changed: packages/solid-hotkeys/tests/running-action.test.tsx at ae812a3b1a69463df430d2bf6bbf62ed64505f41"
       ]
     },
     "source:packages/hotkeys/src/_manager-ref.ts": {
-      "fingerprint": "39dad0d8d02cc129779a4b03039e44a5b7f2050ecf3eab93456f23c8b053c4f3",
+      "fingerprint": "8374010ff974230f7b2f832c313eb804cb75cc3b47f2a4f20049ae21ae9b9a48",
       "snapshot": {
-        "packages/hotkeys/src/_manager-ref.ts": "ba2b4e4d4fe81b7351545ee7d6c9809f93bd77ef36d40f46ab32114ed0020ebf"
+        "packages/hotkeys/src/_manager-ref.ts": "81965875bb51d331987515c813da63f00ebcae1be172803cbc87cb178b039fd6"
       },
-      "head": "9b5018e4283cf0f62d5da3caa4ed38d662fa8f62",
+      "head": "ae812a3b1a69463df430d2bf6bbf62ed64505f41",
       "outcome": "no-change",
-      "reason": "Fixes the update timing of four Solid hooks during a key press. The core package gains one export for framework adapters, isNotifyingKeyPress, which the reference docs leave out. No option, hook signature or documented usage changes, so the guidance still applies. The two reference pages only have new line numbers.",
+      "reason": "Fixes update timing in four Solid hooks when a key press runs a hotkey's callback. The core package gains one root export for framework adapters, isNotifyingKeyPress, which the reference docs leave out. No option, hook signature or documented usage changes, so the guidance still applies. The two reference pages only have new line numbers.",
       "evidence": [
-        "Changed: packages/hotkeys/src/_manager-ref.ts at 9b5018e4283cf0f62d5da3caa4ed38d662fa8f62"
+        "Changed: packages/hotkeys/src/_manager-ref.ts at ae812a3b1a69463df430d2bf6bbf62ed64505f41"
       ]
     },
     "source:packages/solid-hotkeys/src/_useKeyPressSelector.ts": {
-      "fingerprint": "b41ce5f1806f1248175c3f82025b8df08cb747d0cf55a05521e3ad23913f40ff",
+      "fingerprint": "1dcc52d84b51aa51c182e99ba315893c9815c878d9cb5f613d76eea1c98adc37",
       "snapshot": {
-        "packages/solid-hotkeys/src/_useKeyPressSelector.ts": "98002c84365263822bf23855bf4efa148211706f470ffeb051167025b0e57c68"
+        "packages/solid-hotkeys/src/_useKeyPressSelector.ts": "9c5ea844a0048db8622847e740ea892b67f876fa9693152ffcaed632c7a7fb40"
       },
-      "head": "9b5018e4283cf0f62d5da3caa4ed38d662fa8f62",
+      "head": "ae812a3b1a69463df430d2bf6bbf62ed64505f41",
       "outcome": "no-change",
-      "reason": "Fixes the update timing of four Solid hooks during a key press. The core package gains one export for framework adapters, isNotifyingKeyPress, which the reference docs leave out. No option, hook signature or documented usage changes, so the guidance still applies. The two reference pages only have new line numbers.",
+      "reason": "Fixes update timing in four Solid hooks when a key press runs a hotkey's callback. The core package gains one root export for framework adapters, isNotifyingKeyPress, which the reference docs leave out. No option, hook signature or documented usage changes, so the guidance still applies. The two reference pages only have new line numbers.",
       "evidence": [
-        "Changed: packages/solid-hotkeys/src/_useKeyPressSelector.ts at 9b5018e4283cf0f62d5da3caa4ed38d662fa8f62"
+        "Changed: packages/solid-hotkeys/src/_useKeyPressSelector.ts at ae812a3b1a69463df430d2bf6bbf62ed64505f41"
       ]
     }
   }

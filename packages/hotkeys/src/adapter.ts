@@ -1015,5 +1015,3 @@ export function syncRecorderOptions(
   syncedRecorderKeys.set(recorder, Object.keys(next))
   recorder.setOptions(next)
 }
-
-export { isNotifyingKeyPress } from '@tanstack/hotkeys'

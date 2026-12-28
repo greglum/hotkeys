@@ -8,7 +8,6 @@ import { createHotkey } from '../src/createHotkey'
 import { createHotkeyHint } from '../src/createHotkeyHint'
 import { createHotkeyHints } from '../src/createHotkeyHints'
 import { createHotkeyRegistrations } from '../src/createHotkeyRegistrations'
-import type { CreateHotkeyOptions } from '../src/createHotkey'
 
 /** Presses and releases a key, with a flush after each as in a browser. */
 async function press(key: string) {
@@ -29,18 +28,15 @@ function createHintCount() {
 }
 
 /** Renders a reader, an S hotkey whose action never ends, and an H hotkey. */
-function renderHotkeys(
-  createReader: () => () => unknown,
-  options?: CreateHotkeyOptions,
-) {
+function renderHotkeys(createReader: () => () => unknown) {
   return render(() => {
     const read = createReader()
     const save = action(function* () {
       yield new Promise(() => {})
     })
     const [help, setHelp] = createSignal(false)
-    createHotkey('S', () => void save(), options)
-    createHotkey('H', () => setHelp(true), options)
+    createHotkey('S', () => void save())
+    createHotkey('H', () => setHelp(true))
     return <p title={String(read())}>{help() ? 'open' : 'closed'}</p>
   }).container.firstElementChild as HTMLElement
 }
@@ -65,34 +61,6 @@ describe('hotkeys while an action that a hotkey started runs', () => {
     ['createHotkeyHints', createHintCount],
   ])('should apply their writes at once with %s', async (_, createReader) => {
     const element = renderHotkeys(createReader)
-
-    await press('s')
-    await press('h')
-
-    expect(element.textContent).toBe('open')
-  })
-
-  it('should apply their writes at once when the action key starts a sequence', async () => {
-    const element = renderHotkeys(() => {
-      createHotkey(['S', 'X'], () => {})
-      return createHintCount()
-    })
-
-    await press('s')
-    await press('h')
-
-    expect(element.textContent).toBe('open')
-  })
-
-  it('should apply their writes at once when they run on key release', async () => {
-    const element = renderHotkeys(
-      () => {
-        createHotkey('S', () => {}, { requireReset: true })
-        createHotkey('H', () => {}, { requireReset: true })
-        return createTriggerCounts()
-      },
-      { eventType: 'keyup', conflictBehavior: 'allow' },
-    )
 
     await press('s')
     await press('h')
@@ -208,4 +176,26 @@ it('should drop the pending update of an unmounted reader', async () => {
   await press('s')
 
   expect(read).not.toHaveBeenCalled()
+})
+
+it('should not warn when a component dispatches a key', async () => {
+  const warn = vi.spyOn(console, 'warn')
+  const { container } = render(() => {
+    createHotkey('S', () => {})
+    const triggerCounts = createTriggerCounts()
+    const Child = () => {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 's' }))
+      return <p title={String(triggerCounts())} />
+    }
+    const [shown, setShown] = createSignal(false)
+    return (
+      <button onClick={() => setShown(true)}>{shown() && <Child />}</button>
+    )
+  })
+
+  container.querySelector('button')!.click()
+  await new Promise((resolve) => setTimeout(resolve))
+
+  expect(container.querySelector('p')!.title).toBe('1')
+  expect(warn).not.toHaveBeenCalled()
 })

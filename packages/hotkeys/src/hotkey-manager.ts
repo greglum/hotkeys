@@ -1797,7 +1797,7 @@ export class HotkeyManager {
       }
       // Firing notifies, so subscribers such as devtools see the latch set.
       // Notify on release too, so they see it cleared.
-      if (cleared) this.#notify(true)
+      if (cleared) this.#notify()
     }
     if (
       !ids.length ||
@@ -2137,7 +2137,7 @@ export class HotkeyManager {
       }
     }
 
-    if (changed && completed.length === 0) this.#notify(true)
+    if (changed && completed.length === 0) this.#notify()
     // As for chords, the most recently activated scope handles the key.
     const bestRank = Math.max(
       ...completed.map((registration) =>

@@ -7,12 +7,12 @@ import type { HotkeyManager } from './hotkey-manager'
  */
 export const managerRef: { current: HotkeyManager | null } = { current: null }
 
-/** Set while a key press notifies registration subscribers. */
+/** Set while a key press that runs a hotkey notifies registration subscribers. */
 export const keyPressRef = { current: false }
 
 /**
- * Whether registration subscribers are being notified of a key press, whose
- * callbacks may still have to run. For framework adapters.
+ * Whether registration subscribers are being notified of a key press right
+ * before its hotkey's callback runs. For framework adapters.
  *
  * @hidden
  */

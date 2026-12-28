@@ -1,5 +1,5 @@
-import { isNotifyingKeyPress } from '@tanstack/hotkeys/adapter'
-import { onFlush, onSettled } from 'solid-js'
+import { isNotifyingKeyPress } from '@tanstack/hotkeys'
+import { onFlush, onSettled, runWithOwner } from 'solid-js'
 import { useSelector } from './_useSelector'
 import type { Accessor } from 'solid-js'
 import type { SelectableStore } from './_useSelector'
@@ -17,15 +17,17 @@ function runPending(): void {
 function schedule(update: () => void): void {
   if (!pending.size) {
     // `onSettled` runs in a synchronous `flush()` but waits for an action.
-    // `onFlush` doesn't wait.
-    onSettled(runPending)
-    onFlush(runPending)
+    // `onFlush` doesn't wait. No owner, since a component can dispatch a key.
+    runWithOwner(null, () => {
+      onSettled(runPending)
+      onFlush(runPending)
+    })
   }
   pending.add(update)
 }
 
 /**
- * `useSelector` for a store that changes on a key press. Solid holds writes
+ * `useSelector` for a store that changes when a key press runs a hotkey. Solid holds writes
  * made together until an action among them ends, and the hotkey's callback may
  * start one, so a press updates the selection apart from the callback's writes.
  */
