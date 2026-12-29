@@ -39,6 +39,14 @@ customElements.define('lifecycle-field-host', FieldHost)
 class PlainHost extends LitElement {}
 customElements.define('lifecycle-plain-host', PlainHost)
 
+class RenderHost extends LitElement {
+  view: () => unknown = () => ''
+  override render() {
+    return this.view()
+  }
+}
+customElements.define('lifecycle-render-host', RenderHost)
+
 const press = (key: string, code: string) =>
   document.dispatchEvent(
     new KeyboardEvent('keydown', { key, code, bubbles: true }),
@@ -272,4 +280,71 @@ it('renders again when a registrations host reconnects after a change', async ()
   expect(registrations.hotkeys).toHaveLength(0)
   expect(requestUpdate).toHaveBeenCalled()
   host.remove()
+})
+
+it('renders again when an AppHotkeysController host reconnects after a change', async () => {
+  const provider = provideAppHotkeys(
+    defineAppHotkeys({ save: { hotkey: 'K' } }),
+  )
+  const host = new RenderHost()
+  const app = new AppHotkeysController(host)
+  host.view = () =>
+    `${String(app.appHotkeys['save']!.hotkey)}:${app.list[0]?.status}`
+  document.body.append(host)
+  const handle = getHotkeyManager().register('K', () => {}, {
+    appHotkeyId: 'save',
+  })
+  await host.updateComplete
+  expect(host.renderRoot.textContent).toBe('K:active')
+
+  host.remove()
+  provider.store.setCustomHotkey('save', 'J')
+  handle.unregister()
+  document.body.append(host)
+  await host.updateComplete
+  expect(host.renderRoot.textContent).toBe('J:inactive')
+  host.remove()
+  provider.dispose()
+})
+
+it('renders again when a KeyHoldController host reconnects after the key is released', async () => {
+  const host = new RenderHost()
+  const hold = new KeyHoldController(host, 'Shift')
+  host.view = () => String(hold.value)
+  document.body.append(host)
+  press('Shift', 'ShiftLeft')
+  await host.updateComplete
+  expect(host.renderRoot.textContent).toBe('true')
+
+  host.remove()
+  document.dispatchEvent(
+    new KeyboardEvent('keyup', {
+      key: 'Shift',
+      code: 'ShiftLeft',
+      bubbles: true,
+    }),
+  )
+  document.body.append(host)
+  await host.updateComplete
+  expect(hold.value).toBe(false)
+  expect(host.renderRoot.textContent).toBe('false')
+})
+
+it('renders again when a KeyLockStateController host reconnects after lock state clears', async () => {
+  const host = new RenderHost()
+  const lock = new KeyLockStateController(host, 'CapsLock')
+  host.view = () => String(lock.value)
+  document.body.append(host)
+  document.dispatchEvent(
+    withKeyLocks(new MouseEvent('mousemove'), { CapsLock: true }),
+  )
+  await host.updateComplete
+  expect(host.renderRoot.textContent).toBe('true')
+
+  host.remove()
+  window.dispatchEvent(new Event('blur'))
+  document.body.append(host)
+  await host.updateComplete
+  expect(lock.value).toBeNull()
+  expect(host.renderRoot.textContent).toBe('null')
 })
