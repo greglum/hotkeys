@@ -598,9 +598,9 @@ function applyCustomHotkeys<T extends AppHotkeys>(
   const custom = customHotkeys as Record<string, Hotkey | null | undefined>
   const result: Record<string, AppHotkey> = {}
   for (const [id, appHotkey] of Object.entries(appHotkeys)) {
-    const hotkey =
-      custom[id] === undefined ? appHotkey.defaultHotkey : custom[id]
-    const prev = previous?.[id]
+    const saved = ownValue(custom, id)
+    const hotkey = saved === undefined ? appHotkey.defaultHotkey : saved
+    const prev = ownValue(previous, id)
     result[id] =
       hotkey === appHotkey.hotkey
         ? appHotkey

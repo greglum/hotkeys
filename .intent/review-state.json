@@ -69,7 +69,7 @@
       ]
     },
     "skill:packages/hotkeys/skills/app-hotkeys/SKILL.md": {
-      "fingerprint": "0a75ef5e469a0db8a3814ae9a061116fcc450bff7ccba8d744886d4c07e32ca4",
+      "fingerprint": "fd9a9fcec7ae360889f247d8b92eaf10d86120c59448eb17a682a639424e931b",
       "snapshot": {
         "docs/framework/react/guides/app-hotkeys.md": "e8441780c21f079c65e46d8d17f99683c6cf8d845396c4425b6ad0861d4d273c",
         "docs/framework/react/guides/cheat-sheet-ui-helpers.md": "32b98baeede12a986908af65ef7a985f0270dff44e79e3b4700d668291274900",
@@ -77,7 +77,7 @@
         "docs/framework/react/guides/custom-hotkeys.md": "9c2a2cd0b3eea9cafaa3dc5672b59638039d342e8ad5b753b7fe2953723c953f",
         "packages/hotkeys/skills/app-hotkeys/SKILL.md": "b1bf6cf6a5de3bfeaf46878b87a743eb65397cc4909112ca99601cdd1d63244c",
         "packages/hotkeys/skills/app-hotkeys/references/recording.md": "a37ac35af4e44ba0fd3a5cfdd9fc70d94026c499b29b0876a14c95fbc4b85736",
-        "packages/hotkeys/src/app-hotkeys.ts": "e0906e04ab669cdc4b4f5c21414bc8e5c21a891c87fae06383f0f475b9745814",
+        "packages/hotkeys/src/app-hotkeys.ts": "0007c0f6ece3f696d7bd22fbb82a743d5bddc018d1c96bf99d926c3ccdeaf101",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
         "packages/hotkeys/src/hotkey-recorder.ts": "707e410a120550e528049752e1ccee285946a296662eefbba74ba81ee83d0a9b",
         "packages/react-hotkeys/tests/skills/shortcut-settings/fixture.tsx": "ecc6155241ebccca4ef4cd76e8925b3abeec73e9d88e6906bdf70e4c604788aa",
@@ -89,11 +89,11 @@
         "packages/react-hotkeys/tests/skills/shortcut-settings/solution.tsx": "3441296dea51490188d34991428fe2b8bf11ce6fafbdf6e2f7595ff7082f1400",
         "packages/react-hotkeys/tests/skills/shortcut-settings/task.md": "9f9419ab2f443bdd5365bf168413074d5b4f44f41c759c8b6e9437f5aef75bc6"
       },
-      "head": "5cf7a8186cc65b776fd162ba8ce400c5a7cca193",
+      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
       "outcome": "no-change",
-      "reason": "Internal bundle size refactor of the core package. The public API, generated public types and runtime behavior are unchanged (81,231 compared outputs match), so the guidance still applies. New tests cover existing behavior.",
+      "reason": "Internal bug fix in applyCustomHotkeys using ownValue; no public API or skill guidance changed",
       "evidence": [
-        "Changed: packages/hotkeys/src/app-hotkeys.ts, packages/hotkeys/src/hotkey-recorder.ts at 5cf7a8186cc65b776fd162ba8ce400c5a7cca193"
+        "Changed: packages/hotkeys/src/app-hotkeys.ts at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
       ]
     },
     "skill:packages/hotkeys/skills/hotkeys-core/SKILL.md": {
@@ -286,7 +286,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "5ee867ebc02c24e75d1f3da1a6ae0abd131a99773d34848905ab29361066e4d3",
+      "fingerprint": "db37d5cb1b131ecb691eb0f78e25cb8b82ecb8d4dd9b10ff7e58ed6f43959e00",
       "snapshot": {
         "_artifacts/domain_map.yaml": "855419387c5f7f9285b8a511d0f7b2df254433cdb5bb8b2cb71ea4bc3dc28d0b",
         "_artifacts/skill_spec.md": "9079bf3bdf06ac2f0d65d6c088605800f46dfd79983cbf3b2cae06f27d0ebad1",
@@ -356,7 +356,7 @@
         "packages/hotkeys/skills/hotkeys-core/references/inputs-and-browser-defaults.md": "35a72d72f60e51e68063d125f900210e4aa026f26770cc5a7fd1759b25b837eb",
         "packages/hotkeys/skills/hotkeys-core/references/scopes-and-overlays.md": "c9e98d42a659cd6f4dbf85512ceae4899b93ed9b1922143663d8cfe00fdf593d",
         "packages/hotkeys/skills/hotkeys-core/references/testing.md": "d7905a093a3775a0c977ee59b0a3d81a52aceb3a7ada778535690f1c44db89bc",
-        "packages/hotkeys/src/app-hotkeys.ts": "e0906e04ab669cdc4b4f5c21414bc8e5c21a891c87fae06383f0f475b9745814",
+        "packages/hotkeys/src/app-hotkeys.ts": "0007c0f6ece3f696d7bd22fbb82a743d5bddc018d1c96bf99d926c3ccdeaf101",
         "packages/hotkeys/src/conflicts.ts": "fba4cd8c94635eaf827d2d21f06f2fedb4c01f97f08b252dd6af69a5d76f62ff",
         "packages/hotkeys/src/hotkey-manager.ts": "3ccceec55e1c0e38aa3355ba0619e607b4ea7e0f4f4c1f7bb6072edb118a7a7d",
         "packages/hotkeys/src/hotkey-recorder.ts": "707e410a120550e528049752e1ccee285946a296662eefbba74ba81ee83d0a9b",
@@ -426,11 +426,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
         "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "5cf7a8186cc65b776fd162ba8ce400c5a7cca193",
+      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
       "outcome": "no-change",
-      "reason": "Internal bundle size refactor of the core package. The public API, generated public types and runtime behavior are unchanged (81,231 compared outputs match), so the guidance still applies. New tests cover existing behavior.",
+      "reason": "Internal bug fix in applyCustomHotkeys using ownValue; no public API or skill guidance changed",
       "evidence": [
-        "Changed: packages/hotkeys/src/app-hotkeys.ts, packages/hotkeys/src/hotkey-manager.ts, packages/hotkeys/src/hotkey-recorder.ts, packages/hotkeys/src/match.ts at 5cf7a8186cc65b776fd162ba8ce400c5a7cca193"
+        "Changed: packages/hotkeys/src/app-hotkeys.ts at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -7792,15 +7792,15 @@
       "evidence": ["Changed files: packages/hotkeys/src/hint.ts"]
     },
     "source:packages/hotkeys/tests/app-hotkeys.test.ts": {
-      "fingerprint": "5cd9cb63b52ab06752802af313c9b0bce19d7b06540493751e5186da7b0230c1",
+      "fingerprint": "e0e0abf36dcb05c8362dc39a38ba55e37c8c89f9d88addd2cdfa49749b185d73",
       "snapshot": {
-        "packages/hotkeys/tests/app-hotkeys.test.ts": "182f0273977c21d0f33c96a43cea5ceffc9fce005fbeb7ecdfce47ce0c3a962d"
+        "packages/hotkeys/tests/app-hotkeys.test.ts": "5d9625251fbd615d51fefe1948139147f382c9c3c10b33d3b262853f4ec45db8"
       },
-      "head": "5cf7a8186cc65b776fd162ba8ce400c5a7cca193",
+      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
       "outcome": "no-change",
-      "reason": "Internal bundle size refactor of the core package. The public API, generated public types and runtime behavior are unchanged (81,231 compared outputs match), so the guidance still applies. New tests cover existing behavior.",
+      "reason": "Internal bug fix in applyCustomHotkeys using ownValue; no public API or skill guidance changed",
       "evidence": [
-        "Changed: packages/hotkeys/tests/app-hotkeys.test.ts at 5cf7a8186cc65b776fd162ba8ce400c5a7cca193"
+        "Changed: packages/hotkeys/tests/app-hotkeys.test.ts at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
       ]
     },
     "source:packages/hotkeys/tests/unset-values.test.ts": {

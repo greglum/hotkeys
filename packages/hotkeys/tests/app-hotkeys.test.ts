@@ -400,6 +400,109 @@ describe('AppHotkeysStore', () => {
     ])
     expect(list[0]!.registrations).toHaveLength(2)
   })
+
+  it('ignores inherited Object.prototype properties for matching app hotkey ids', () => {
+    const protoHotkeys = defineAppHotkeys({
+      toString: { hotkey: 'Mod+T' },
+      constructor: { hotkey: 'Mod+C' },
+      hasOwnProperty: { hotkey: 'Mod+H' },
+    })
+
+    const store = new AppHotkeysStore(protoHotkeys, { platform: 'mac' })
+
+    expect(store.appHotkeys.toString).toBe(protoHotkeys.toString)
+    expect(store.appHotkeys.constructor).toBe(protoHotkeys.constructor)
+    expect(store.appHotkeys.hasOwnProperty).toBe(protoHotkeys.hasOwnProperty)
+    expect(isCustomHotkey(store.appHotkeys.toString, 'mac')).toBe(false)
+    expect(isCustomHotkey(store.appHotkeys.constructor, 'mac')).toBe(false)
+    expect(isCustomHotkey(store.appHotkeys.hasOwnProperty, 'mac')).toBe(false)
+    expect(
+      store
+        .getList([])
+        .map((item) => [
+          item.appHotkey.id,
+          item.appHotkey.hotkey,
+          item.status,
+          item.isCustom,
+        ]),
+    ).toEqual([
+      ['toString', 'Mod+T', 'inactive', false],
+      ['constructor', 'Mod+C', 'inactive', false],
+      ['hasOwnProperty', 'Mod+H', 'inactive', false],
+    ])
+
+    expect(store.setCustomHotkey('toString', 'Mod+Shift+T')).toEqual([])
+    const customizedToString = store.appHotkeys.toString
+    expect(customizedToString.hotkey).toBe('Mod+Shift+T')
+    expect(isCustomHotkey(customizedToString, 'mac')).toBe(true)
+    expect(store.customHotkeys).toEqual({ toString: 'Mod+Shift+T' })
+    expect(store.appHotkeys.constructor).toBe(protoHotkeys.constructor)
+    expect(store.appHotkeys.hasOwnProperty).toBe(protoHotkeys.hasOwnProperty)
+
+    expect(store.setCustomHotkey('constructor', 'Mod+Shift+C')).toEqual([])
+    expect(store.appHotkeys.toString).toBe(customizedToString)
+    expect(
+      store
+        .getList([])
+        .map((item) => [
+          item.appHotkey.id,
+          item.appHotkey.hotkey,
+          item.isCustom,
+        ]),
+    ).toEqual([
+      ['toString', 'Mod+Shift+T', true],
+      ['constructor', 'Mod+Shift+C', true],
+      ['hasOwnProperty', 'Mod+H', false],
+    ])
+
+    store.resetCustomHotkey('toString')
+    expect(store.appHotkeys.toString).toBe(protoHotkeys.toString)
+    expect(isCustomHotkey(store.appHotkeys.toString, 'mac')).toBe(false)
+    expect(store.appHotkeys.constructor.hotkey).toBe('Mod+Shift+C')
+
+    expect(store.setCustomHotkey('hasOwnProperty', null)).toEqual([])
+    expect(store.appHotkeys.hasOwnProperty.hotkey).toBeNull()
+    expect(isCustomHotkey(store.appHotkeys.hasOwnProperty, 'mac')).toBe(true)
+
+    store.setOptions({
+      customHotkeys: {
+        toString: 'Mod+Alt+T',
+      } as unknown as CustomHotkeys<typeof protoHotkeys>,
+    })
+    expect(store.appHotkeys.toString.hotkey).toBe('Mod+Alt+T')
+    expect(store.appHotkeys.constructor).toBe(protoHotkeys.constructor)
+    expect(store.appHotkeys.hasOwnProperty).toBe(protoHotkeys.hasOwnProperty)
+    expect(
+      store
+        .getList([])
+        .map((item) => [
+          item.appHotkey.id,
+          item.appHotkey.hotkey,
+          item.isCustom,
+        ]),
+    ).toEqual([
+      ['toString', 'Mod+Alt+T', true],
+      ['constructor', 'Mod+C', false],
+      ['hasOwnProperty', 'Mod+H', false],
+    ])
+
+    store.setOptions({ customHotkeys: null })
+    expect(store.appHotkeys.toString).toBe(protoHotkeys.toString)
+    expect(isCustomHotkey(store.appHotkeys.toString, 'mac')).toBe(false)
+    expect(
+      store
+        .getList([])
+        .map((item) => [
+          item.appHotkey.id,
+          item.appHotkey.hotkey,
+          item.isCustom,
+        ]),
+    ).toEqual([
+      ['toString', 'Mod+T', false],
+      ['constructor', 'Mod+C', false],
+      ['hasOwnProperty', 'Mod+H', false],
+    ])
+  })
 })
 
 describe('adapter helpers', () => {
