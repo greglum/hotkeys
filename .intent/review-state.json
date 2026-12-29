@@ -4541,15 +4541,15 @@
       ]
     },
     "source:packages/lit-hotkeys/src/controllers/key-hold.ts": {
-      "fingerprint": "04f9a5e2c02e9fd094cb1b42c0d9704c710c29e7a2cc908353aa5485077052f4",
+      "fingerprint": "56153285eef661827f0e367668eab564677928e547730285e3517897cd06bcf1",
       "snapshot": {
-        "packages/lit-hotkeys/src/controllers/key-hold.ts": "eb439f46ef44eb2e87147d9ab5e164e427b6237a3b7b487b4b69e6d486ee3239"
+        "packages/lit-hotkeys/src/controllers/key-hold.ts": "e6533c08810fef62b20366e981c0a18e05429873f3498b92743c6b29a0b5050f"
       },
-      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
+      "head": "5d360b8b353a06daa12e18665b336bfdcd36fd4f",
       "outcome": "no-change",
-      "reason": "Internal hostConnected bug fix requesting host update on reconnect in AppHotkeysController, KeyHoldController, and KeyLockStateController; no public API or usage change.",
+      "reason": "Internal Lit controller reconnect update fix; no public API or skill guidance change.",
       "evidence": [
-        "Changed: packages/lit-hotkeys/src/controllers/key-hold.ts at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
+        "Changed: packages/lit-hotkeys/src/controllers/key-hold.ts at 5d360b8b353a06daa12e18665b336bfdcd36fd4f"
       ]
     },
     "source:packages/lit-hotkeys/tests/key-hold.test.ts": {
@@ -8444,15 +8444,15 @@
       "evidence": ["packages/lit-hotkeys/tests/fixtures/decorated.ts"]
     },
     "source:packages/lit-hotkeys/tests/lifecycle.test.ts": {
-      "fingerprint": "9823e7d36bbc877bc2414029ec93b55f141bdd45ae551697ce30b5eba27b19f2",
+      "fingerprint": "966610bb93ca4621f5919702a037964c670fc79492a1bcfb9612290735acc36f",
       "snapshot": {
-        "packages/lit-hotkeys/tests/lifecycle.test.ts": "37688a6dba57e7162e6ea7af5828ed03270b82eec99823593e56e5c4bdcc0642"
+        "packages/lit-hotkeys/tests/lifecycle.test.ts": "16c82632882a4ce1ea3517e3d9cb72087036ca261c325c7a382e486b0862a6b3"
       },
-      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
+      "head": "5d360b8b353a06daa12e18665b336bfdcd36fd4f",
       "outcome": "no-change",
-      "reason": "Internal hostConnected bug fix requesting host update on reconnect in AppHotkeysController, KeyHoldController, and KeyLockStateController; no public API or usage change.",
+      "reason": "Internal Lit controller reconnect update fix; no public API or skill guidance change.",
       "evidence": [
-        "Changed: packages/lit-hotkeys/tests/lifecycle.test.ts at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
+        "Changed: packages/lit-hotkeys/tests/lifecycle.test.ts at 5d360b8b353a06daa12e18665b336bfdcd36fd4f"
       ]
     },
     "source:packages/octane-hotkeys/tests/custom-hooks.test.ts": {
@@ -26776,15 +26776,15 @@
       ]
     },
     "source:packages/lit-hotkeys/src/controllers/key-lock-state.ts": {
-      "fingerprint": "72eab61fca159c0f10ab02d16c70bf1f1bc40b03df45cae64b1aa4d62a47a99f",
+      "fingerprint": "9bc91b65b087225633f66a7448365d20b902203a3f881455e229ff07b66c2c7f",
       "snapshot": {
-        "packages/lit-hotkeys/src/controllers/key-lock-state.ts": "c5f762ab48cf39e4721a5dee0a7346068bfce0479cc4338e2b1ce5b577f4aafd"
+        "packages/lit-hotkeys/src/controllers/key-lock-state.ts": "b561ba5a2d3bcea9af54b14a41f70df38d491137aa3c59a39183bcd0efa84d99"
       },
-      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
+      "head": "5d360b8b353a06daa12e18665b336bfdcd36fd4f",
       "outcome": "no-change",
-      "reason": "Internal hostConnected bug fix requesting host update on reconnect in AppHotkeysController, KeyHoldController, and KeyLockStateController; no public API or usage change.",
+      "reason": "Internal Lit controller reconnect update fix; no public API or skill guidance change.",
       "evidence": [
-        "Changed: packages/lit-hotkeys/src/controllers/key-lock-state.ts at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
+        "Changed: packages/lit-hotkeys/src/controllers/key-lock-state.ts at 5d360b8b353a06daa12e18665b336bfdcd36fd4f"
       ]
     },
     "source:packages/octane-hotkeys/README.md": {

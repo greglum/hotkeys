@@ -348,3 +348,23 @@ it('renders again when a KeyLockStateController host reconnects after lock state
   expect(lock.value).toBeNull()
   expect(host.renderRoot.textContent).toBe('null')
 })
+
+it('does not request updates on unchanged reconnect for KeyHoldController and KeyLockStateController', async () => {
+  const host = new RenderHost()
+  new KeyHoldController(host, 'Shift')
+  new KeyLockStateController(host, 'CapsLock')
+  let renders = 0
+  host.view = () => `${++renders}`
+  const requestUpdate = vi.spyOn(host, 'requestUpdate')
+  document.body.append(host)
+  await host.updateComplete
+  expect(renders).toBe(1)
+  expect(requestUpdate).not.toHaveBeenCalled()
+
+  host.remove()
+  document.body.append(host)
+  await host.updateComplete
+  expect(renders).toBe(1)
+  expect(requestUpdate).not.toHaveBeenCalled()
+  host.remove()
+})
