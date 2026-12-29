@@ -108,6 +108,7 @@ export class AppHotkeysController
   public hostConnected(): void {
     // Adding the controller again while connected calls this twice.
     if (this._unsubscribe) return
+    this._host.requestUpdate()
     if (isServer()) return
     const update = () => this._host.requestUpdate()
     const unsubscribeAppHotkeys = subscribeAppHotkeys(update)

@@ -39,6 +39,8 @@ export class KeyLockStateController implements ReactiveController {
   private _unsubscribe: (() => void) | undefined
   /** Whether the tracked lock is on, or `null` when it is unknown. */
   private _value: boolean | null = null
+  /** Whether disconnect reset a non-default value that the host may still show. */
+  private _stale = false
 
   /**
    * `true` when the lock is on, `false` when it is off, or `null` when the
@@ -62,7 +64,9 @@ export class KeyLockStateController implements ReactiveController {
   public hostConnected(): void {
     // Adding the controller again while connected calls this twice.
     if (this._unsubscribe) return
-    if (this._refresh()) this._host.requestUpdate()
+    const changed = this._refresh() || this._stale
+    this._stale = false
+    if (changed) this._host.requestUpdate()
     if (isServer()) return
     const subscription = getKeyStateTracker().store.subscribe(() => {
       if (this._refresh()) this._host.requestUpdate()
@@ -73,11 +77,13 @@ export class KeyLockStateController implements ReactiveController {
   /** Re-reads a getter key when host properties trigger an update. */
   public hostUpdate(): void {
     this._refresh()
+    this._stale = false
   }
 
   public hostDisconnected(): void {
     this._unsubscribe?.()
     this._unsubscribe = undefined
+    if (this._value !== null) this._stale = true
     this._value = null
   }
 

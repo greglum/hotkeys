@@ -130,23 +130,23 @@
       ]
     },
     "skill:packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": {
-      "fingerprint": "2486088de341e89a0344958905ad8ed503d0b737413ff7065167a8477ef187d3",
+      "fingerprint": "ed72cd7ae9e9ed29fe3e2aa6a6163df1846f66a0a52d4615b6b4789e7b55c097",
       "snapshot": {
         "docs/framework/lit/guides/app-hotkeys.md": "fabf73516f7ad85606a6366384a50f7ff2414346f55cab1febe8ccb3abd3fc1e",
         "docs/framework/lit/guides/custom-hotkeys.md": "e9e1271d5b8367d2531c36817be4e87628f02a117759ae122a027bb8a2d9bb59",
         "docs/framework/lit/quick-start.md": "d4d10ce3547449a4fd61fc1591f5b9dc37335738a54191ea661eabd1cc211cfc",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "cfa519281b4d53447625727988415e27216f5d429b4e2a2b236671fb22ea97bd",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "dc77be19866d2582e0feb3f04d4b0e6d00796aa42807c1350bdd10592717fe76",
-        "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "6a05daee1247f4e37d6ee9d23a8e97614cd0ad47584674e309535aaeb50ce4c9",
+        "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "d26a050ec6f73c815d70e9caae920ac357fff02bf0c4370e7c8def853169d88f",
         "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "ac4adc738108631eda84558cf6ce6cd4df325132d74d0dac12ac2cbac39ea732",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "4cc4198cb60316ffdd0c9f574f1aa4b7ce228568fad1a2e8ee3f363606c852a5",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "67a590dc182ac41c4e01aad7441a022296a05794459b0b244a26850600e44092"
       },
-      "head": "311dd91583c3358a7de94e2370f3881312ee16eb",
-      "outcome": "updated",
-      "reason": "Set library_version to 1.0.0 for the first 1.0 release",
+      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
+      "outcome": "no-change",
+      "reason": "Internal hostConnected bug fix requesting host update on reconnect in AppHotkeysController, KeyHoldController, and KeyLockStateController; no public API or usage change.",
       "evidence": [
-        "Changed: packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md at 311dd91583c3358a7de94e2370f3881312ee16eb"
+        "Changed: packages/lit-hotkeys/src/controllers/app-hotkeys.ts at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
       ]
     },
     "skill:packages/octane-hotkeys/skills/octane-hotkeys/SKILL.md": {
@@ -286,7 +286,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "5ee867ebc02c24e75d1f3da1a6ae0abd131a99773d34848905ab29361066e4d3",
+      "fingerprint": "c348f27e6ea3290b0fc945a6fafa975130e478da26ffeb2689599796f865351c",
       "snapshot": {
         "_artifacts/domain_map.yaml": "855419387c5f7f9285b8a511d0f7b2df254433cdb5bb8b2cb71ea4bc3dc28d0b",
         "_artifacts/skill_spec.md": "9079bf3bdf06ac2f0d65d6c088605800f46dfd79983cbf3b2cae06f27d0ebad1",
@@ -363,7 +363,7 @@
         "packages/hotkeys/src/match.ts": "fa6e6309579cd5a793ecb7e1a3b819d00fdcb68a173b7739af7e662a161a626e",
         "packages/lit-hotkeys/skills/lit-hotkeys/SKILL.md": "cfa519281b4d53447625727988415e27216f5d429b4e2a2b236671fb22ea97bd",
         "packages/lit-hotkeys/skills/lit-hotkeys/references/app-hotkeys.md": "dc77be19866d2582e0feb3f04d4b0e6d00796aa42807c1350bdd10592717fe76",
-        "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "6a05daee1247f4e37d6ee9d23a8e97614cd0ad47584674e309535aaeb50ce4c9",
+        "packages/lit-hotkeys/src/controllers/app-hotkeys.ts": "d26a050ec6f73c815d70e9caae920ac357fff02bf0c4370e7c8def853169d88f",
         "packages/lit-hotkeys/src/controllers/hotkey-recorder.ts": "ac4adc738108631eda84558cf6ce6cd4df325132d74d0dac12ac2cbac39ea732",
         "packages/lit-hotkeys/src/controllers/hotkey.ts": "4cc4198cb60316ffdd0c9f574f1aa4b7ce228568fad1a2e8ee3f363606c852a5",
         "packages/lit-hotkeys/src/decorators/hotkey.ts": "67a590dc182ac41c4e01aad7441a022296a05794459b0b244a26850600e44092",
@@ -426,11 +426,11 @@
         "packages/vue-hotkeys/src/useHotkeyRecorder.ts": "9d49b9a0a79520296fc8644125da20efacfd8fafe6e4dbdd0b15d47a7c4ee8f4",
         "packages/vue-hotkeys/src/useHotkeys.ts": "69868bd9ef4acc7e23d222bfa4ef51db4a342da8b25bd31c829ae956d9b1023b"
       },
-      "head": "5cf7a8186cc65b776fd162ba8ce400c5a7cca193",
+      "head": "550da3f9845d4deee0fa5ee4c66fe02b73e30f98",
       "outcome": "no-change",
-      "reason": "Internal bundle size refactor of the core package. The public API, generated public types and runtime behavior are unchanged (81,231 compared outputs match), so the guidance still applies. New tests cover existing behavior.",
+      "reason": "Internal hostConnected bug fix requesting host update on reconnect in AppHotkeysController, KeyHoldController, and KeyLockStateController; no public API or usage change.",
       "evidence": [
-        "Changed: packages/hotkeys/src/app-hotkeys.ts, packages/hotkeys/src/hotkey-manager.ts, packages/hotkeys/src/hotkey-recorder.ts, packages/hotkeys/src/match.ts at 5cf7a8186cc65b776fd162ba8ce400c5a7cca193"
+        "Changed: packages/lit-hotkeys/src/controllers/app-hotkeys.ts at 550da3f9845d4deee0fa5ee4c66fe02b73e30f98"
       ]
     },
     "source:.changeset/intent-skills.md": {
@@ -4541,15 +4541,15 @@
       ]
     },
     "source:packages/lit-hotkeys/src/controllers/key-hold.ts": {
-      "fingerprint": "bc402b3a0a2ee1d9ff4ecaf4b533010207fe01392949acb681a4772da991c0ac",
+      "fingerprint": "1d2496b4f09bf736662ec300242b246d8908f38e3dfb07cb152be38ff946dc3f",
       "snapshot": {
-        "packages/lit-hotkeys/src/controllers/key-hold.ts": "bbc70c271d96f75c4994a79d3c8c272bbc34809b635823757674e421ed33e559"
+        "packages/lit-hotkeys/src/controllers/key-hold.ts": "03f1e57331211d1617c0eebac5c9c95ac4a02776f7f048f8300beed7885f1d0e"
       },
-      "head": "cdadaa2d21d43d85573b20234ae630d77f4a81e2",
+      "head": "47de95e6cfb9816d6b7dbd6558074506ecc8297e",
       "outcome": "no-change",
-      "reason": "Generated API references and JSDoc now cross-link held and lock states. The Alpine, Vue and Lit skill inventories already list both APIs and the task guidance remains accurate.",
+      "reason": "Internal Lit controller reconnect update fix; no public API or skill guidance change.",
       "evidence": [
-        "Changed: packages/lit-hotkeys/src/controllers/key-hold.ts at cdadaa2d21d43d85573b20234ae630d77f4a81e2"
+        "Changed: packages/lit-hotkeys/src/controllers/key-hold.ts at 47de95e6cfb9816d6b7dbd6558074506ecc8297e"
       ]
     },
     "source:packages/lit-hotkeys/tests/key-hold.test.ts": {
@@ -8444,16 +8444,15 @@
       "evidence": ["packages/lit-hotkeys/tests/fixtures/decorated.ts"]
     },
     "source:packages/lit-hotkeys/tests/lifecycle.test.ts": {
-      "fingerprint": "02f8a02fc628dd7a60c3a890d97c6a35ad079367adf676de8c91e7b809ebcc5a",
+      "fingerprint": "608c2bc4df0cf377245cc97730e49e91ec0ca62e0eb5c094d08284c966388263",
       "snapshot": {
-        "packages/lit-hotkeys/tests/lifecycle.test.ts": "8070f67659a03231bf15719dbd533352fcca68bc1a2a3c979af4abc6ac3861da"
+        "packages/lit-hotkeys/tests/lifecycle.test.ts": "c0d5d6dbdd7bd2def0657ab409958089f3df82b2b75f08512e5c2321cb55a217"
       },
-      "head": "8bbfd16592bfa74fade7ef9d87263b68141eed63",
-      "outcome": "out-of-scope",
-      "reason": "Examples and tests for hints and the app-wide settings. No skill describes them.",
+      "head": "47de95e6cfb9816d6b7dbd6558074506ecc8297e",
+      "outcome": "no-change",
+      "reason": "Internal Lit controller reconnect update fix; no public API or skill guidance change.",
       "evidence": [
-        "packages/lit-hotkeys/tests/lifecycle.test.ts",
-        "pnpm test:e2e:examples passed 3076 tests and pnpm test:ci passed."
+        "Changed: packages/lit-hotkeys/tests/lifecycle.test.ts at 47de95e6cfb9816d6b7dbd6558074506ecc8297e"
       ]
     },
     "source:packages/octane-hotkeys/tests/custom-hooks.test.ts": {
@@ -26777,14 +26776,16 @@
       ]
     },
     "source:packages/lit-hotkeys/src/controllers/key-lock-state.ts": {
-      "fingerprint": "e2e4db1bfa3f37f932bbe0146f0987da53409633654135d4f2248548e7bf6270",
+      "fingerprint": "9e292aecd9c345937a5f453cf9bc7ae30170e9d9deaafd0ffd33823ff58ac791",
       "snapshot": {
-        "packages/lit-hotkeys/src/controllers/key-lock-state.ts": "bc3dba0fc76f139a60d3e454b6c4cf1c37f9c2ed399f3933d869a46eaf4e79b2"
+        "packages/lit-hotkeys/src/controllers/key-lock-state.ts": "00b3b958e48ed9f00b53b104ba75ecec72efef0b29967408e8a3462a639c0712"
       },
-      "head": "f9fc17f0bbb537e70119ec81cec5d3d94294aa8e",
+      "head": "47de95e6cfb9816d6b7dbd6558074506ecc8297e",
       "outcome": "no-change",
-      "reason": "Review fixes: one store publish per event, unfocused mouse events ignored, wording; the skill guidance still matches",
-      "evidence": ["packages/lit-hotkeys/src/controllers/key-lock-state.ts"]
+      "reason": "Internal Lit controller reconnect update fix; no public API or skill guidance change.",
+      "evidence": [
+        "Changed: packages/lit-hotkeys/src/controllers/key-lock-state.ts at 47de95e6cfb9816d6b7dbd6558074506ecc8297e"
+      ]
     },
     "source:packages/octane-hotkeys/README.md": {
       "fingerprint": "677c71c869bdba86dba7596128c389813821b0f74ef60871734df9495b77470e",
