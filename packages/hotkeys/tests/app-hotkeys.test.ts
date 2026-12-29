@@ -12,6 +12,7 @@ import {
   resolveAppHotkey,
   toHotkeyRegistrationView,
 } from '../src'
+import { stepsOverlap } from '../src/_steps'
 import {
   announceLiveHotkeys,
   createFormatter,
@@ -356,6 +357,41 @@ describe('AppHotkeysStore', () => {
     expect(store.findConflicts('grid', 'G').map((c) => c.id)).toEqual(['top'])
     expect(store.findConflicts('editorClose', 'Escape')).toEqual([])
     expect(store.findConflicts('top', ['G']).map((c) => c.id)).toEqual(['grid'])
+  })
+
+  it('returns no conflicts for an empty sequence while keeping normal conflict checks', () => {
+    const store = new AppHotkeysStore(
+      defineAppHotkeys({
+        save: { hotkey: 'Mod+S' },
+        top: { hotkey: ['G', 'G'] },
+        grid: { hotkey: 'G', scope: 'grid' },
+        redo: {
+          hotkey: { default: 'Mod+Y', alternates: ['Mod+Shift+Z'] },
+        },
+        modalClose: { hotkey: 'Escape', scope: 'modal' },
+      }),
+      { platform: 'mac' },
+    )
+
+    expect(store.findConflicts('grid', [])).toEqual([])
+    expect(store.findConflicts('top', [])).toEqual([])
+    expect(store.findConflicts('modalClose', [])).toEqual([])
+    expect(stepsOverlap([], ['G'], ['mac', 'mac'])).toBe(false)
+    expect(stepsOverlap(['G'], [], ['mac', 'mac'])).toBe(false)
+    expect(stepsOverlap([], [], ['mac', 'mac'])).toBe(false)
+
+    // Normal chord, sequence, prefix, and alternate conflicts still match.
+    expect(store.findConflicts('grid', 'Meta+S').map((c) => c.id)).toEqual([
+      'save',
+    ])
+    expect(store.findConflicts('grid', ['G', 'G']).map((c) => c.id)).toEqual([
+      'top',
+    ])
+    expect(store.findConflicts('grid', 'G').map((c) => c.id)).toEqual(['top'])
+    expect(store.findConflicts('grid', 'Mod+Shift+Z').map((c) => c.id)).toEqual(
+      ['redo'],
+    )
+    expect(store.findConflicts('grid', 'Escape')).toEqual([])
   })
 
   it('keeps custom hotkeys for remaining ids when declarations change', () => {
