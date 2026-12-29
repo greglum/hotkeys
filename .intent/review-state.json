@@ -4541,15 +4541,15 @@
       ]
     },
     "source:packages/lit-hotkeys/src/controllers/key-hold.ts": {
-      "fingerprint": "56153285eef661827f0e367668eab564677928e547730285e3517897cd06bcf1",
+      "fingerprint": "1d2496b4f09bf736662ec300242b246d8908f38e3dfb07cb152be38ff946dc3f",
       "snapshot": {
-        "packages/lit-hotkeys/src/controllers/key-hold.ts": "e6533c08810fef62b20366e981c0a18e05429873f3498b92743c6b29a0b5050f"
+        "packages/lit-hotkeys/src/controllers/key-hold.ts": "03f1e57331211d1617c0eebac5c9c95ac4a02776f7f048f8300beed7885f1d0e"
       },
-      "head": "5d360b8b353a06daa12e18665b336bfdcd36fd4f",
+      "head": "47de95e6cfb9816d6b7dbd6558074506ecc8297e",
       "outcome": "no-change",
       "reason": "Internal Lit controller reconnect update fix; no public API or skill guidance change.",
       "evidence": [
-        "Changed: packages/lit-hotkeys/src/controllers/key-hold.ts at 5d360b8b353a06daa12e18665b336bfdcd36fd4f"
+        "Changed: packages/lit-hotkeys/src/controllers/key-hold.ts at 47de95e6cfb9816d6b7dbd6558074506ecc8297e"
       ]
     },
     "source:packages/lit-hotkeys/tests/key-hold.test.ts": {
@@ -8444,15 +8444,15 @@
       "evidence": ["packages/lit-hotkeys/tests/fixtures/decorated.ts"]
     },
     "source:packages/lit-hotkeys/tests/lifecycle.test.ts": {
-      "fingerprint": "966610bb93ca4621f5919702a037964c670fc79492a1bcfb9612290735acc36f",
+      "fingerprint": "608c2bc4df0cf377245cc97730e49e91ec0ca62e0eb5c094d08284c966388263",
       "snapshot": {
-        "packages/lit-hotkeys/tests/lifecycle.test.ts": "16c82632882a4ce1ea3517e3d9cb72087036ca261c325c7a382e486b0862a6b3"
+        "packages/lit-hotkeys/tests/lifecycle.test.ts": "c0d5d6dbdd7bd2def0657ab409958089f3df82b2b75f08512e5c2321cb55a217"
       },
-      "head": "5d360b8b353a06daa12e18665b336bfdcd36fd4f",
+      "head": "47de95e6cfb9816d6b7dbd6558074506ecc8297e",
       "outcome": "no-change",
       "reason": "Internal Lit controller reconnect update fix; no public API or skill guidance change.",
       "evidence": [
-        "Changed: packages/lit-hotkeys/tests/lifecycle.test.ts at 5d360b8b353a06daa12e18665b336bfdcd36fd4f"
+        "Changed: packages/lit-hotkeys/tests/lifecycle.test.ts at 47de95e6cfb9816d6b7dbd6558074506ecc8297e"
       ]
     },
     "source:packages/octane-hotkeys/tests/custom-hooks.test.ts": {
@@ -26776,15 +26776,15 @@
       ]
     },
     "source:packages/lit-hotkeys/src/controllers/key-lock-state.ts": {
-      "fingerprint": "9bc91b65b087225633f66a7448365d20b902203a3f881455e229ff07b66c2c7f",
+      "fingerprint": "9e292aecd9c345937a5f453cf9bc7ae30170e9d9deaafd0ffd33823ff58ac791",
       "snapshot": {
-        "packages/lit-hotkeys/src/controllers/key-lock-state.ts": "b561ba5a2d3bcea9af54b14a41f70df38d491137aa3c59a39183bcd0efa84d99"
+        "packages/lit-hotkeys/src/controllers/key-lock-state.ts": "00b3b958e48ed9f00b53b104ba75ecec72efef0b29967408e8a3462a639c0712"
       },
-      "head": "5d360b8b353a06daa12e18665b336bfdcd36fd4f",
+      "head": "47de95e6cfb9816d6b7dbd6558074506ecc8297e",
       "outcome": "no-change",
       "reason": "Internal Lit controller reconnect update fix; no public API or skill guidance change.",
       "evidence": [
-        "Changed: packages/lit-hotkeys/src/controllers/key-lock-state.ts at 5d360b8b353a06daa12e18665b336bfdcd36fd4f"
+        "Changed: packages/lit-hotkeys/src/controllers/key-lock-state.ts at 47de95e6cfb9816d6b7dbd6558074506ecc8297e"
       ]
     },
     "source:packages/octane-hotkeys/README.md": {

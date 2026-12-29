@@ -368,3 +368,31 @@ it('does not request updates on unchanged reconnect for KeyHoldController and Ke
   expect(requestUpdate).not.toHaveBeenCalled()
   host.remove()
 })
+
+it('does not request a duplicate update on reconnect after a detached host update', async () => {
+  const host = new RenderHost()
+  const hold = new KeyHoldController(host, 'Shift')
+  const lock = new KeyLockStateController(host, 'CapsLock')
+  let renders = 0
+  host.view = () => `${++renders}:${hold.value}:${lock.value}`
+  document.body.append(host)
+  document.dispatchEvent(
+    withKeyLocks(new MouseEvent('mousemove'), { CapsLock: true }),
+  )
+  press('Shift', 'ShiftLeft')
+  await host.updateComplete
+  expect(host.renderRoot.textContent).toBe('1:true:true')
+
+  host.remove()
+  window.dispatchEvent(new Event('blur'))
+  host.requestUpdate()
+  await host.updateComplete
+  expect(host.renderRoot.textContent).toBe('2:false:null')
+
+  const requestUpdate = vi.spyOn(host, 'requestUpdate')
+  document.body.append(host)
+  await host.updateComplete
+  expect(renders).toBe(2)
+  expect(requestUpdate).not.toHaveBeenCalled()
+  host.remove()
+})

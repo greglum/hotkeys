@@ -84,6 +84,7 @@ export class KeyHoldController implements ReactiveController {
   /** Re-reads a getter key when host properties trigger an update. */
   public hostUpdate(): void {
     this._refresh()
+    this._stale = false
   }
 
   public hostDisconnected(): void {
