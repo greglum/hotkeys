@@ -1105,6 +1105,31 @@ describe('chord details', () => {
       Linux: 'Super+S',
     })
   })
+
+  it('keeps the live parsed modifier when setOptions changes platform on a normalized object chord', () => {
+    const manager = HotkeyManager.getInstance()
+    const handle = manager.register({ key: 'S', ctrl: true }, () => {}, {
+      ...options,
+      platform: 'windows',
+    })
+    const ui = mountPanel()
+    click(rows(ui)[0]!)
+
+    handle.setOptions({ platform: 'mac' })
+    flush()
+
+    const breakdown = Object.fromEntries(
+      Array.from(ui.querySelectorAll('.platformBreakdownRow'), (row) => [
+        text(row.querySelector('.platformBreakdownLabel')),
+        text(row.querySelector('.platformBreakdownPretty')),
+      ]),
+    )
+    expect(breakdown).toEqual({
+      macOS: '⌃ S',
+      Windows: 'Ctrl+S',
+      Linux: 'Ctrl+S',
+    })
+  })
 })
 
 describe('sequence details', () => {
