@@ -3,7 +3,6 @@ import {
   detectPlatform,
   formatForDisplay,
   isPlatformHotkeys,
-  normalizeHotkey,
   parseHotkey,
   resolveHotkeyAlternates,
 } from '@tanstack/hotkeys'
@@ -34,19 +33,19 @@ import type {
   AppHotkeyListItem,
   ConflictBehavior,
   Hotkey,
+  HotkeyChord,
   HotkeyChordRegistrationView,
   HotkeyPlatform,
   HotkeyRegistrationView,
   HotkeySequenceRegistrationView,
-  ParsedHotkeyChord,
   PlatformHotkeys,
   Target,
 } from '@tanstack/hotkeys'
 
 function KeyBreakdownPlatformTable(props: {
-  getParsed: () => ParsedHotkeyChord
-  /** Platform used when the parsed hotkey was produced (registration `options.platform`). */
-  getCanonicalPlatform: () => HotkeyPlatform
+  hotkey: HotkeyChord
+  /** Registration platform (`options.platform`), used when `perPlatform` narrows to one row. */
+  platform: HotkeyPlatform
   /**
    * Whether the chord came from a hotkey per platform. Other platforms then
    * have their own entry, so only the registration's platform is shown.
@@ -57,7 +56,7 @@ function KeyBreakdownPlatformTable(props: {
   const st = () => props.styles()
   const rows = () =>
     props.perPlatform
-      ? PLATFORM_ROWS.filter((row) => row.id === props.getCanonicalPlatform())
+      ? PLATFORM_ROWS.filter((row) => row.id === props.platform)
       : PLATFORM_ROWS
   return (
     <div class={st().platformBreakdown}>
@@ -66,15 +65,7 @@ function KeyBreakdownPlatformTable(props: {
           <div class={st().platformBreakdownRow}>
             <span class={st().platformBreakdownLabel}>{row.label}</span>
             <span class={st().platformBreakdownPretty}>
-              {formatForDisplay(
-                normalizeHotkey(
-                  props.getParsed(),
-                  props.getCanonicalPlatform(),
-                ),
-                {
-                  platform: row.id,
-                },
-              )}
+              {formatForDisplay(props.hotkey, { platform: row.id })}
             </span>
           </div>
         )}
@@ -291,8 +282,8 @@ function HotkeyDetails(props: {
             </span>
             <div class={styles().keyBreakdownSplitRight}>
               <KeyBreakdownPlatformTable
-                getParsed={() => parsed()}
-                getCanonicalPlatform={registrationPlatform}
+                hotkey={reg().hotkey}
+                platform={registrationPlatform()}
                 perPlatform={differsByPlatform(reg().platformHotkeys)}
                 styles={props.styles}
               />
@@ -653,8 +644,8 @@ function SequenceDetails(props: {
                     </span>
                     <div class={styles().keyBreakdownSplitRight}>
                       <KeyBreakdownPlatformTable
-                        getParsed={stepParsed}
-                        getCanonicalPlatform={() => sequenceCanonicalPlatform()}
+                        hotkey={step}
+                        platform={sequenceCanonicalPlatform()}
                         perPlatform={differsByPlatform(
                           liveReg().platformHotkeys,
                         )}

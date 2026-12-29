@@ -1074,9 +1074,73 @@ describe('chord details', () => {
       Linux: 'Ctrl+Shift+S',
     })
   })
+
+  it('preserves explicit Control and Meta modifiers across platforms', () => {
+    const manager = HotkeyManager.getInstance()
+    manager.register('Control+S', () => {}, {
+      ...options,
+      platform: 'windows',
+    })
+    manager.register('Meta+S', () => {}, { ...options, platform: 'mac' })
+    const ui = mountPanel()
+    const breakdown = () =>
+      Object.fromEntries(
+        Array.from(ui.querySelectorAll('.platformBreakdownRow'), (row) => [
+          text(row.querySelector('.platformBreakdownLabel')),
+          text(row.querySelector('.platformBreakdownPretty')),
+        ]),
+      )
+
+    click(rows(ui)[0]!)
+    expect(breakdown()).toEqual({
+      macOS: '⌃ S',
+      Windows: 'Ctrl+S',
+      Linux: 'Ctrl+S',
+    })
+
+    click(rows(ui)[1]!)
+    expect(breakdown()).toEqual({
+      macOS: '⌘ S',
+      Windows: 'Win+S',
+      Linux: 'Super+S',
+    })
+  })
 })
 
 describe('sequence details', () => {
+  it('preserves explicit Control and Meta modifiers for each step across platforms', () => {
+    const manager = HotkeyManager.getInstance()
+    manager.register(['Control+K', 'Mod+S'], () => {}, {
+      ...options,
+      platform: 'windows',
+    })
+    manager.register(['Meta+K', 'Mod+S'], () => {}, {
+      ...options,
+      platform: 'mac',
+    })
+    const ui = mountPanel()
+    const stepBreakdowns = () =>
+      Array.from(ui.querySelectorAll('.sequenceChordDetail'), (step) =>
+        Object.fromEntries(
+          Array.from(step.querySelectorAll('.platformBreakdownRow'), (row) => [
+            text(row.querySelector('.platformBreakdownLabel')),
+            text(row.querySelector('.platformBreakdownPretty')),
+          ]),
+        ),
+      )
+
+    click(rows(ui)[0]!)
+    expect(stepBreakdowns()).toEqual([
+      { macOS: '⌃ K', Windows: 'Ctrl+K', Linux: 'Ctrl+K' },
+      { macOS: '⌘ S', Windows: 'Ctrl+S', Linux: 'Ctrl+S' },
+    ])
+
+    click(rows(ui)[1]!)
+    expect(stepBreakdowns()).toEqual([
+      { macOS: '⌘ K', Windows: 'Win+K', Linux: 'Super+K' },
+      { macOS: '⌘ S', Windows: 'Ctrl+S', Linux: 'Ctrl+S' },
+    ])
+  })
   it('shows each step, its timeout, and the options', () => {
     HotkeyManager.getInstance().register(['G', '[KeyH]'], () => {}, {
       ...options,
