@@ -19,6 +19,7 @@ export function stepsOverlap(
 ): boolean {
   const [leftPlatform, rightPlatform] = platforms
   const length = Math.min(left.length, right.length)
+  if (length === 0) return false
   for (let index = 0; index < length; index++) {
     const a = parseHotkey(left[index]!, leftPlatform)
     const b = parseHotkey(right[index]!, rightPlatform)
