@@ -1516,15 +1516,15 @@
       ]
     },
     "source:packages/hotkeys-devtools/src/components/DetailsPanel.tsx": {
-      "fingerprint": "15bf3de1075f6512a95feba660246a9403b31d62fe48d73d1f09958c2950d65f",
+      "fingerprint": "4a34ae5ebd5f070139ee01143b46606a849c434d1dda4148d4a79645ce249ed9",
       "snapshot": {
-        "packages/hotkeys-devtools/src/components/DetailsPanel.tsx": "3fbe133508a66b6e608966ad7a694a8b22ab453fb37e4349d79e5b8e0490f909"
+        "packages/hotkeys-devtools/src/components/DetailsPanel.tsx": "0a1a5912e4e8df7def4b4ab9f616eb6517c3796a2122176effb2e3b88551efc5"
       },
-      "head": "6e4d8dc85286f9c26cd65f4092021505ddd2ceb5",
+      "head": "717940a1af80cb420fc3839052133b52f1b1d23d",
       "outcome": "no-change",
-      "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin, so no guidance changes. docs/devtools.md lists the new panel features.",
+      "reason": "Internal devtools DetailsPanel platform breakdown fix; no public API or skill guidance change.",
       "evidence": [
-        "Changed: packages/hotkeys-devtools/src/components/DetailsPanel.tsx at 6e4d8dc85286f9c26cd65f4092021505ddd2ceb5"
+        "Changed: packages/hotkeys-devtools/src/components/DetailsPanel.tsx at 717940a1af80cb420fc3839052133b52f1b1d23d"
       ]
     },
     "source:packages/hotkeys/tests/hotkey-manager.test.ts": {
@@ -19661,15 +19661,15 @@
       ]
     },
     "source:packages/hotkeys-devtools/tests/shell.test.tsx": {
-      "fingerprint": "53480126d82ebddc3afb6f112ee710fffef20f8eb0e163fc376cdd9bc7778725",
+      "fingerprint": "d8ecf3800d27e1d68e8616f8f043889d0b27ccd4ed9e371e581c7daf65c5a39a",
       "snapshot": {
-        "packages/hotkeys-devtools/tests/shell.test.tsx": "3645c2d4da095943a227adae8be5bb6ea79b6da9b23dcbb014a80bc3e12cebd1"
+        "packages/hotkeys-devtools/tests/shell.test.tsx": "953822df8c326da46cf8e23d77ba8e26f306c3626e7801367923e0260a707a7a"
       },
-      "head": "6e4d8dc85286f9c26cd65f4092021505ddd2ceb5",
+      "head": "717940a1af80cb420fc3839052133b52f1b1d23d",
       "outcome": "no-change",
-      "reason": "Devtools panel UI only. The framework skills mention the devtools only to install the plugin, so no guidance changes. docs/devtools.md lists the new panel features.",
+      "reason": "Internal devtools DetailsPanel platform breakdown fix; no public API or skill guidance change.",
       "evidence": [
-        "Changed: packages/hotkeys-devtools/tests/shell.test.tsx at 6e4d8dc85286f9c26cd65f4092021505ddd2ceb5"
+        "Changed: packages/hotkeys-devtools/tests/shell.test.tsx at 717940a1af80cb420fc3839052133b52f1b1d23d"
       ]
     },
     "source:packages/hotkeys/tests/alt-graph.test.ts": {

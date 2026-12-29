@@ -34,6 +34,7 @@ import type {
   AppHotkeyListItem,
   ConflictBehavior,
   Hotkey,
+  HotkeyChord,
   HotkeyChordRegistrationView,
   HotkeyPlatform,
   HotkeyRegistrationView,
@@ -43,10 +44,25 @@ import type {
   Target,
 } from '@tanstack/hotkeys'
 
+function parsedChordsMatch(
+  a: ParsedHotkeyChord,
+  b: ParsedHotkeyChord,
+): boolean {
+  return (
+    a.key === b.key &&
+    a.code === b.code &&
+    a.ctrl === b.ctrl &&
+    a.shift === b.shift &&
+    a.alt === b.alt &&
+    a.meta === b.meta
+  )
+}
+
 function KeyBreakdownPlatformTable(props: {
+  hotkey: HotkeyChord
   getParsed: () => ParsedHotkeyChord
-  /** Platform used when the parsed hotkey was produced (registration `options.platform`). */
-  getCanonicalPlatform: () => HotkeyPlatform
+  /** Registration platform (`options.platform`), used when `perPlatform` narrows to one row. */
+  platform: HotkeyPlatform
   /**
    * Whether the chord came from a hotkey per platform. Other platforms then
    * have their own entry, so only the registration's platform is shown.
@@ -57,8 +73,17 @@ function KeyBreakdownPlatformTable(props: {
   const st = () => props.styles()
   const rows = () =>
     props.perPlatform
-      ? PLATFORM_ROWS.filter((row) => row.id === props.getCanonicalPlatform())
+      ? PLATFORM_ROWS.filter((row) => row.id === props.platform)
       : PLATFORM_ROWS
+  // Use the original chord string when it still resolves to the live parsed
+  // binding (preserving explicit Control/Meta strings), and fall back to the
+  // parsed binding if `setOptions({ platform })` left them out of sync.
+  const displayChord = () => {
+    const parsed = props.getParsed()
+    return parsedChordsMatch(parseHotkey(props.hotkey, props.platform), parsed)
+      ? props.hotkey
+      : normalizeHotkey(parsed, props.platform)
+  }
   return (
     <div class={st().platformBreakdown}>
       <For each={rows()}>
@@ -66,15 +91,7 @@ function KeyBreakdownPlatformTable(props: {
           <div class={st().platformBreakdownRow}>
             <span class={st().platformBreakdownLabel}>{row.label}</span>
             <span class={st().platformBreakdownPretty}>
-              {formatForDisplay(
-                normalizeHotkey(
-                  props.getParsed(),
-                  props.getCanonicalPlatform(),
-                ),
-                {
-                  platform: row.id,
-                },
-              )}
+              {formatForDisplay(displayChord(), { platform: row.id })}
             </span>
           </div>
         )}
@@ -291,8 +308,9 @@ function HotkeyDetails(props: {
             </span>
             <div class={styles().keyBreakdownSplitRight}>
               <KeyBreakdownPlatformTable
+                hotkey={reg().hotkey}
                 getParsed={() => parsed()}
-                getCanonicalPlatform={registrationPlatform}
+                platform={registrationPlatform()}
                 perPlatform={differsByPlatform(reg().platformHotkeys)}
                 styles={props.styles}
               />
@@ -653,8 +671,9 @@ function SequenceDetails(props: {
                     </span>
                     <div class={styles().keyBreakdownSplitRight}>
                       <KeyBreakdownPlatformTable
+                        hotkey={step}
                         getParsed={stepParsed}
-                        getCanonicalPlatform={() => sequenceCanonicalPlatform()}
+                        platform={sequenceCanonicalPlatform()}
                         perPlatform={differsByPlatform(
                           liveReg().platformHotkeys,
                         )}
